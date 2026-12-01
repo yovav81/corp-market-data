@@ -969,6 +969,7 @@ BRLILS,2026-11-25,0.572562,ECB — שער צולב מול השקל
 BRLILS,2026-11-26,0.577143,ECB — שער צולב מול השקל
 BRLILS,2026-11-27,0.601882,ECB — שער צולב מול השקל
 BRLILS,2026-11-30,0.595562,ECB — שער צולב מול השקל
+BRLILS,2026-12-01,0.583721,ECB — שער צולב מול השקל
 CHFILS,2025-01-02,4.0176,בנק ישראל — שער יציג (SDMX)
 CHFILS,2025-01-03,4.0161,בנק ישראל — שער יציג (SDMX)
 CHFILS,2025-01-06,4.0307,בנק ישראל — שער יציג (SDMX)
@@ -1438,6 +1439,7 @@ CHFILS,2026-11-25,4.0631,בנק ישראל — שער יציג (SDMX)
 CHFILS,2026-11-26,3.9957,בנק ישראל — שער יציג (SDMX)
 CHFILS,2026-11-27,3.9403,בנק ישראל — שער יציג (SDMX)
 CHFILS,2026-11-30,3.9528,בנק ישראל — שער יציג (SDMX)
+CHFILS,2026-12-01,3.878,בנק ישראל — שער יציג (SDMX)
 CONST_IL,2025-02-15,137.1,הלמ״ס — API מדדים
 CONST_IL,2025-03-15,137.7,הלמ״ס — API מדדים
 CONST_IL,2025-04-15,138.2,הלמ״ס — API מדדים
@@ -1504,6 +1506,7 @@ EURIBOR3M,2026-07-31,0.02425391,ECB Data Portal
 EURIBOR3M,2026-08-31,0.02513143,ECB Data Portal
 EURIBOR3M,2026-09-30,0.02635045,ECB Data Portal
 EURIBOR3M,2026-10-31,0.02634682,ECB Data Portal
+EURIBOR3M,2026-11-30,0.02787476,ECB Data Portal
 EURILS,2025-01-02,3.7649,בנק ישראל — שער יציג (SDMX)
 EURILS,2025-01-03,3.7605,בנק ישראל — שער יציג (SDMX)
 EURILS,2025-01-06,3.7834,בנק ישראל — שער יציג (SDMX)
@@ -1973,6 +1976,7 @@ EURILS,2026-11-25,3.6981,בנק ישראל — שער יציג (SDMX)
 EURILS,2026-11-26,3.6594,בנק ישראל — שער יציג (SDMX)
 EURILS,2026-11-27,3.6092,בנק ישראל — שער יציג (SDMX)
 EURILS,2026-11-30,3.6156,בנק ישראל — שער יציג (SDMX)
+EURILS,2026-12-01,3.5568,בנק ישראל — שער יציג (SDMX)
 GBPILS,2025-01-02,4.531,בנק ישראל — שער יציג (SDMX)
 GBPILS,2025-01-03,4.5333,בנק ישראל — שער יציג (SDMX)
 GBPILS,2025-01-06,4.5579,בנק ישראל — שער יציג (SDMX)
@@ -2442,6 +2446,7 @@ GBPILS,2026-11-25,4.4146,בנק ישראל — שער יציג (SDMX)
 GBPILS,2026-11-26,4.3695,בנק ישראל — שער יציג (SDMX)
 GBPILS,2026-11-27,4.3227,בנק ישראל — שער יציג (SDMX)
 GBPILS,2026-11-30,4.329,בנק ישראל — שער יציג (SDMX)
+GBPILS,2026-12-01,4.258,בנק ישראל — שער יציג (SDMX)
 HH,2025-01-02,3.65,FRED (St. Louis Fed)
 HH,2025-01-03,3.4,FRED (St. Louis Fed)
 HH,2025-01-06,4.05,FRED (St. Louis Fed)
@@ -3424,6 +3429,7 @@ PLNILS,2026-11-25,0.824732,ECB — שער צולב מול השקל
 PLNILS,2026-11-26,0.814421,ECB — שער צולב מול השקל
 PLNILS,2026-11-27,0.811608,ECB — שער צולב מול השקל
 PLNILS,2026-11-30,0.806191,ECB — שער צולב מול השקל
+PLNILS,2026-12-01,0.796331,ECB — שער צולב מול השקל
 SOFR,2025-01-02,0.044,FRED (St. Louis Fed)
 SOFR,2025-01-03,0.0431,FRED (St. Louis Fed)
 SOFR,2025-01-06,0.0427,FRED (St. Louis Fed)
@@ -3899,6 +3905,7 @@ SOFR,2026-11-23,0.0392,FRED (St. Louis Fed)
 SOFR,2026-11-24,0.0394,FRED (St. Louis Fed)
 SOFR,2026-11-25,0.0395,FRED (St. Louis Fed)
 SOFR,2026-11-27,0.0398,FRED (St. Louis Fed)
+SOFR,2026-11-30,0.0403,FRED (St. Louis Fed)
 SONIA,2025-01-02,0.047,FRED (St. Louis Fed)
 SONIA,2025-01-03,0.047,FRED (St. Louis Fed)
 SONIA,2025-01-06,0.047,FRED (St. Louis Fed)
@@ -4382,6 +4389,7 @@ SONIA,2026-11-23,0.039847,FRED (St. Louis Fed)
 SONIA,2026-11-24,0.039861,FRED (St. Louis Fed)
 SONIA,2026-11-25,0.039855,FRED (St. Louis Fed)
 SONIA,2026-11-26,0.039857,FRED (St. Louis Fed)
+SONIA,2026-11-27,0.039859,FRED (St. Louis Fed)
 TTF,2025-01-01,14.75909611,FRED (St. Louis Fed)
 TTF,2025-02-01,15.37638294,FRED (St. Louis Fed)
 TTF,2025-03-01,13.15601031,FRED (St. Louis Fed)
@@ -4403,6 +4411,7 @@ TTF,2026-06-01,15.092,FRED (St. Louis Fed)
 TTF,2026-07-01,17.93,FRED (St. Louis Fed)
 TTF,2026-08-01,20.922,FRED (St. Louis Fed)
 TTF,2026-09-01,25.494,FRED (St. Louis Fed)
+TTF,2026-10-01,28.626,FRED (St. Louis Fed)
 USDILS,2025-01-02,3.65,בנק ישראל — שער יציג (SDMX)
 USDILS,2025-01-03,3.656,בנק ישראל — שער יציג (SDMX)
 USDILS,2025-01-06,3.636,בנק ישראל — שער יציג (SDMX)
@@ -4872,6 +4881,7 @@ USDILS,2026-11-25,3.38,בנק ישראל — שער יציג (SDMX)
 USDILS,2026-11-26,3.334,בנק ישראל — שער יציג (SDMX)
 USDILS,2026-11-27,3.293,בנק ישראל — שער יציג (SDMX)
 USDILS,2026-11-30,3.315,בנק ישראל — שער יציג (SDMX)
+USDILS,2026-12-01,3.257,בנק ישראל — שער יציג (SDMX)
 UST10,2025-01-02,0.0457,FRED (St. Louis Fed)
 UST10,2025-01-03,0.046,FRED (St. Louis Fed)
 UST10,2025-01-06,0.0462,FRED (St. Louis Fed)
@@ -5348,6 +5358,7 @@ UST10,2026-11-23,0.0492,FRED (St. Louis Fed)
 UST10,2026-11-24,0.0491,FRED (St. Louis Fed)
 UST10,2026-11-25,0.0485,FRED (St. Louis Fed)
 UST10,2026-11-27,0.0494,FRED (St. Louis Fed)
+UST10,2026-11-30,0.0493,FRED (St. Louis Fed)
 WTI,2025-01-02,73.79,FRED (St. Louis Fed)
 WTI,2025-01-03,74.64,FRED (St. Louis Fed)
 WTI,2025-01-06,74.31,FRED (St. Louis Fed)
