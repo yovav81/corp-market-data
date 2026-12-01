@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-30",
+ "as_of": "2026-12-01",
  "known_month": "2026-10",
  "known_index": 105.2,
  "known_base": "2024 ממוצע",
@@ -21,8 +21,8 @@
   "forecasters": {
    "series": "EXP_HAZ_MAD_AVG_01Y_MA",
    "name": "בנק ישראל — ממוצע החזאים ל-12 חודשים",
-   "period": "2026-10",
-   "value": 2.0816275862
+   "period": "2026-11",
+   "value": 2.2041033333
   },
   "market": {
    "series": "EXP_EXP_01Y_BI_MA",
@@ -33,8 +33,8 @@
   "banks": {
    "series": "EXP_EXP_IRB_1Y_MA",
    "name": "בנק ישראל — ציפיות מריביות הבנקים לשנה",
-   "period": "2026-10",
-   "value": 1.8404128622
+   "period": "2026-11",
+   "value": 1.8932420683
   },
   "swaps": {
    "series": "EXP_EXP_ISSWIT1_01Y_MA",
