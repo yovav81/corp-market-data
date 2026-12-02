@@ -170,6 +170,18 @@ def curve_inputs(df: pd.DataFrame, val: dt.date):
     return o[o.kind.isin(["מק\"מ", "שקלי"])], o[o.kind == "מדד"]
 
 
+MIN_CURVE_BONDS = 3   # מתחת לזה אין עקום: לפחות 3 שקליות בריבית קבועה ו-3 צמודות
+
+
+def curve_gaps(nom: pd.DataFrame, real: pd.DataFrame) -> list[str]:
+    """קבוצות שחסרות לבניית עקום ממשלתי. מק"מ לבדו אינו עקום נומינלי: ב-2.12.2026 הממשלתי השקלי לא נקלט,
+    והעקום יצא שטוח (3.17%) מכל טווח מעל שנה — ה-BEI וההחלטות התהפכו בלי שום סימון."""
+    gaps = []
+    if int((nom["kind"] == "שקלי").sum()) < MIN_CURVE_BONDS: gaps.append("gov_unlinked_fixed")
+    if len(real) < MIN_CURVE_BONDS: gaps.append("gov_cpi")
+    return gaps
+
+
 # ---------- מקורות חיצוניים ----------
 def fetch_fred():
     rows = []
@@ -249,11 +261,20 @@ def main(data="data"):
                      "in_curve": "" if kind in ("מק\"מ", "שקלי", "מדד") and a else "לא"})
     bonds = pd.DataFrame(rows).sort_values(["kind", "ttm"])
     bonds.insert(2, "key", [str(int(s)) if pd.notna(pd.to_numeric(s, errors="coerce")) else str(n) for s, n in zip(bonds["security_id"], bonds["name"])])
-    bonds.to_csv(out / "bonds_latest.csv", index=False, encoding="utf-8-sig")
-    # עקום נוכחי
+    # עקום נוכחי. יום שחסרה בו קבוצה שלמה (שקלי קבוע / צמוד): לא דורסים — נשארים הסדרות והעקום של היום השלם האחרון,
+    # ונכתב gov/stale.json (gov_decide מסמן "חסר"). היום השלם הבא בונה מחדש ומוחק את הסימון.
     nom, real = curve_inputs(g, val)
-    cur = build_curve(nom, real); cur.insert(0, "date", date.isoformat())
-    cur.to_csv(out / "curves_latest.csv", index=False, encoding="utf-8-sig")
+    gaps = curve_gaps(nom, real); stale_file = out / "stale.json"
+    if gaps and (out / "bonds_latest.csv").exists() and (out / "curves_latest.csv").exists():
+        bonds = pd.read_csv(out / "bonds_latest.csv", encoding="utf-8-sig"); cur = pd.read_csv(out / "curves_latest.csv", encoding="utf-8-sig")
+        kept = str(cur["date"].iloc[0])
+        stale_file.write_text(json.dumps({"date": date.isoformat(), "missing": gaps, "kept": kept}, ensure_ascii=False), encoding="utf-8")
+        print(f"אזהרה: {date} חלקי — חסר {', '.join(gaps)}; העקום והסדרות נשארים של {kept} (gov/stale.json)")
+    else:
+        bonds.to_csv(out / "bonds_latest.csv", index=False, encoding="utf-8-sig")
+        cur = build_curve(nom, real); cur.insert(0, "date", date.isoformat())
+        cur.to_csv(out / "curves_latest.csv", index=False, encoding="utf-8-sig")
+        stale_file.unlink(missing_ok=True)
     # היסטוריה: גלובס יומי + רבעוני (מגמה)
     hist = []
     for f in sorted((d / "history").glob("*.csv")):
@@ -261,7 +282,7 @@ def main(data="data"):
         for dte, grp in h.groupby("date"):
             v = pd.to_datetime(dte).date() + dt.timedelta(days=1)
             n, rr = curve_inputs(grp, v)
-            if len(n) < 3 or len(rr) < 3: continue
+            if len(n) < 3 or len(rr) < 3 or curve_gaps(n, rr): continue
             c = build_curve(n, rr, [1, 2, 5, 10])
             hist.append({"date": dte, "src": "גלובס", **{f"nom_{t}": c.loc[c.tenor == t, "nominal"].iloc[0] for t in (1, 2, 5, 10)},
                          **{f"real_{t}": c.loc[c.tenor == t, "real"].iloc[0] for t in (1, 2, 5, 10)}, **{f"bei_{t}": c.loc[c.tenor == t, "bei"].iloc[0] for t in (1, 2, 5, 10)}})
@@ -288,7 +309,7 @@ def main(data="data"):
         cv, ex = fetch_boi(); cv.to_csv(out / "boi_curves.csv", index=False, encoding="utf-8-sig"); ex.to_csv(out / "boi_expectations.csv", index=False, encoding="utf-8-sig")
     except Exception as e: print("אזהרה: בנק ישראל —", e)
     # ---------- v2: היסטוריית סדרות, תנודתיות, תוואי מדדים, חו"ל, מדיניות ----------
-    import json, gov_history, gov_cpi, gov_foreign
+    import gov_history, gov_cpi, gov_foreign
     settings = {x["key"]: x["value"] for x in json.load(open(Path(__file__).with_name("settings_default.json"), encoding="utf-8"))}
     try:
         bh = gov_history.build_bond_history(d); bh.to_csv(out / "bond_history.csv", index=False, encoding="utf-8-sig")
@@ -304,7 +325,7 @@ def main(data="data"):
     try:
         pol = pd.read_csv(Path(__file__).with_name("boi_policy_manual.csv"), encoding="utf-8-sig", dtype=str).fillna("")
         il1 = cur.loc[cur.tenor == 1, "nominal"].iloc[0]
-        pol = pd.concat([pol, pd.DataFrame([{"item": "il_1y", "value": f"{il1:.4f}", "as_of": date.isoformat(), "source": "העקום השקלי שלנו (גלובס), טווח שנה"}])], ignore_index=True)
+        pol = pd.concat([pol, pd.DataFrame([{"item": "il_1y", "value": f"{il1:.4f}", "as_of": str(cur["date"].iloc[0]), "source": "העקום השקלי שלנו (גלובס), טווח שנה"}])], ignore_index=True)
         pol.to_csv(out / "boi_policy.csv", index=False, encoding="utf-8-sig")
     except Exception as e: print("אזהרה: boi_policy —", e)
     try:

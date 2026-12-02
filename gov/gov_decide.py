@@ -417,6 +417,9 @@ def inflation_forecast(source: str, boi_exp: pd.DataFrame, cpi_path: pd.DataFram
     return None, "אין מקור תחזית זמין"
 
 
+STALE_LABELS = {"gov_unlinked_fixed": "ממשלתי שקלי בריבית קבועה", "gov_cpi": "ממשלתי צמוד מדד"}
+
+
 def decide(data: Path | str, s: dict | None = None) -> dict:
     s = s or load_settings(); d = Path(data); g = d / "gov"
     bonds, curve, vol = _read(g, "bonds_latest.csv"), _read(g, "curves_latest.csv"), _read(g, "vol.csv")
@@ -497,9 +500,16 @@ def decide(data: Path | str, s: dict | None = None) -> dict:
             why[key] = "; ".join(f"{x.market} {x.pickup_bp:+.0f} נ״ב{' (ישן)' if x.stale else ''}" for x in vt.itertuples())
     else:
         out["foreign_5y"] = out["foreign_10y"] = "אין נתון"; why["foreign_5y"] = why["foreign_10y"] = "אין קובץ חו״ל"
+    # יום חלקי (gov_data כתב gov/stale.json): ההחלטות מחושבות על העקום של היום השלם האחרון, מסומנות "חסר", וההיסטוריה לא נכתבת
+    stale = json.loads((g / "stale.json").read_text(encoding="utf-8")) if (g / "stale.json").exists() else None
+    if stale:
+        out["opt_status"] = "חסר"
+        why["opt_status"] = (f"נתוני {stale['date']} חסרים ({', '.join(STALE_LABELS.get(m, m) for m in stale['missing'])}) — "
+                             f"העקום וההחלטות לפי {stale['kept']}")
     # כתיבה
     asof = dt.date.today().isoformat()
     pd.DataFrame([{"key": k, "value": out.get(k), "why": why.get(k, ""), "as_of": asof} for k in DECISION_KEYS]).to_csv(g / "decisions_latest.csv", index=False, encoding="utf-8-sig")
+    if stale: return out
     row = {"date": date, "as_of": asof, **{k: out.get(k) for k in DECISION_KEYS}, **{k: out.get(k) for k in HIST_EXTRA}}
     hist_df = prev_hist[prev_hist["date"] != date] if len(prev_hist) else pd.DataFrame()
     hist_df = pd.concat([hist_df, pd.DataFrame([row])], ignore_index=True).sort_values("date")

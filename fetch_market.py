@@ -63,6 +63,10 @@ FIRST = ["date", "snapshot", "source", "security_id", "name", "last_trade_time",
 KEY = ["date", "source", "security_id", "name"]  # לממשלתיות אין מספר ני"ע בגלובס, לכן המפתח כולל גם את השם
 MIN_SHARE = 0.8  # טבלה נחשבת מלאה אם יש בה לפחות 80% מהתשואות של יום המסחר הקודם
 OPTIONAL = {"gov_makam", "gov_float"}  # כשל בטבלאות האלה הוא אזהרה בלבד — לא מסמן את היום כחלקי
+# המצב שכל דף מבקש מה-handler. כשהדף עצמו לא נטען (גלובס עונה לסירוגין — 2–3.12.2026) אותם נתונים נמשכים ישירות (JSON).
+MODES = {"corp_cpi": "cpiLinkedCorporateBonds", "corp_unlinked": "unlinkedCorporateBonds", "corp_fx": "currencyLinkedCorporateBonds",
+         "gov_unlinked_fixed": "unlinkedFixedRateGovernmentBonds", "gov_cpi": "cpiLinkedGovernmentBonds",
+         "gov_float": "unlinkedFloatingRateGovernmentBonds"}
 
 EXTRACT_JS = """
 () => {
@@ -151,14 +155,87 @@ def makam_maturity(name, day):
     return wed.isoformat()
 
 
+def post_handler(ctx, mode, ref, timeout_ms=60000, attempts=2):
+    """תשובת ה-handler של גלובס (JSON) למצב נתון. ניסיון שני אחרי timeout — ב-3.12.2026 בקשת המק"מ נפלה על 30 שניות."""
+    err = None
+    for i in range(attempts):
+        try:
+            r = ctx.request.post(HANDLER, form={"sortby": "HebName", "direction": "asc", "showAll": "true", "searchValue": "", "mode": mode,
+                                                "groupType": "", "isMobile": "", "gls": "", "feeder": "0", "test": ""},
+                                 headers={"X-Requested-With": "XMLHttpRequest", "Referer": ref}, timeout=timeout_ms)
+            return r.json()
+        except Exception as e:
+            err = e
+            if i + 1 < attempts: time.sleep(5)
+    raise err
+
+
+def securities(js):
+    secs = (js or {}).get("Table", {}).get("Security", [])
+    return [secs] if isinstance(secs, dict) else secs
+
+
+def _rounded(x, nd):
+    try: return round(float(x), nd)
+    except (TypeError, ValueError): return None
+
+
+def table_from_json(js, name):
+    """תשובת ה-handler לטבלה רגילה (לא מק"מ) — באותן עמודות ובאותם ערכים שהדף של אותה טבלה מציג, כך שיום שנקלט
+    במסלול הישיר זהה ליום שנקלט מהדף (נבדק מול הדף על סגירת 2.12.2026). הדף מעגל תשואות וריבית נקובה ל-2 ספרות;
+    בדפי הממשלתי אין מספר ני"ע, שינוי באגורות ודירוג, ובדפי הקונצרני אין ריבית נקובה."""
+    gov = name.startswith("gov_")
+    rows = []
+    for sc in securities(js):
+        lt = str(sc.get("LastDealTime") or "")
+        try: vol = round(float(sc.get("DailyNISRevenue")) / 1000, 1)
+        except (TypeError, ValueError): vol = None
+        rows.append({"name": re.sub(r"\s+", " ", str(sc.get("HebName") or "")).strip(),
+                     "security_id": None if gov else sc.get("-Key"),
+                     "last_trade_time": "סגירה" if sc.get("TradingStage") == "E" else lt[11:16],
+                     "last_price": sc.get("Rate"), "chg_pct": sc.get("BaseRateChangePercentage"),
+                     "chg_agorot": None if gov else sc.get("BaseRateChange"), "volume_k_nis": vol,
+                     "duration": sc.get("GrossDuration"), "ytm_gross": _rounded(sc.get("GrossYieldToMaturity"), 2),
+                     "ytm_net": _rounded(sc.get("NetYieldToMaturity"), 2), "coupon": _rounded(sc.get("AnnualInterest"), 2) if gov else None,
+                     "adjusted_value": sc.get("GrossAdjustedValue"), "maturity": str(sc.get("NextRedemptionDate") or "")[:10] or None,
+                     "rating_maalot": None if gov else sc.get("BondMaalotRank"), "rating_midroog": None if gov else sc.get("BondMidroogRank")})
+    return pd.DataFrame(rows, columns=[c for c in FIRST if c not in ("date", "snapshot", "source")])
+
+
+def carry_over(allf, prior, day):
+    """טבלה שלא נקלטה בריצה הזו (או שנקלטה עם פחות תשואות) אבל כבר נקלטה אחרי הסגירה של אותו יום מסחר — נשמרת,
+    עם חותמת הצילום המקורית שלה. בלי זה כל ריצה דורסת את קובץ היום במה שהצליחה לקלוט, וכשגלובס עונה לסירוגין
+    נופלת בכל ריצה טבלה אחרת. צילום תוך-יומי (לפני MARKET_CLOSE) ושורות של יום אחר לא נשמרים לעולם כסגירה.
+    מחזיר (הטבלה המאוחדת, רשימת המקורות שנשמרו מצילום קודם)."""
+    if prior is None or not len(prior):
+        return allf, []
+    close = f"{day} {MARKET_CLOSE[0]:02d}:{MARKET_CLOSE[1]:02d}"
+    prior = prior[(prior["date"].astype(str) == day) & (prior["snapshot"].astype(str) >= close)]
+    new_filled, old_filled = filled_by_source(allf), filled_by_source(prior)
+    carried = sorted(src for src, n in old_filled.items() if n > new_filled.get(src, 0))
+    if not carried:
+        return allf, []
+    kept = allf[~allf["source"].isin(carried)]
+    return pd.concat([kept, prior[prior["source"].isin(carried)]], ignore_index=True), carried
+
+
+def open_problems(allf, prev_filled, required):
+    """מה עדיין חסר ביום אחרי כל המסלולים (דף, JSON, צילום קודם של אותו יום) — אלה הסיבות לסימון היום כחלקי."""
+    filled = filled_by_source(allf)
+    out = []
+    for name in required:
+        n = filled.get(name, 0)
+        if n == 0:
+            out.append(f"{name}: לא התקבלה טבלה עם תשואות")
+        elif n < int(prev_filled.get(name, 0) * MIN_SHARE):
+            out.append(f"{name}: נקלטו רק {n} תשואות, לעומת {prev_filled[name]} ביום המסחר הקודם")
+    return out
+
+
 def fetch_json(ctx, name, day):
     """טבלה מה-handler של גלובס (JSON) — למק"מ. מחזיר DataFrame באותן עמודות של הטבלאות הרגילות."""
     mode, ref = JSON_PAGES[name]
-    r = ctx.request.post(HANDLER, form={"sortby": "HebName", "direction": "asc", "showAll": "true", "searchValue": "", "mode": mode,
-                                        "groupType": "", "isMobile": "", "gls": "", "feeder": "0", "test": ""},
-                         headers={"X-Requested-With": "XMLHttpRequest", "Referer": ref})
-    js = r.json(); secs = js.get("Table", {}).get("Security", [])
-    if isinstance(secs, dict): secs = [secs]
+    secs = securities(post_handler(ctx, mode, ref))
     rows = []
     for sc in secs:
         row = {out: sc.get(k) for k, out in JSON_FIELDS.items()}
@@ -329,7 +406,7 @@ def main():
         k: BASE + v + "?showAll=true" for k, v in PAGES.items() if not args.only or k == args.only}
     if args.only in JSON_PAGES: targets = {}
     dbg = Path(args.debug_dir)
-    frames, problems = [], []
+    frames = []
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=not args.show)
         ctx = browser.new_context(locale="he-IL", timezone_id="Asia/Jerusalem",
@@ -348,16 +425,20 @@ def main():
                 n = count_filled(df)
                 if n > 0 and n >= need:
                     break
+            if n == 0 or n < need:
+                save_debug(page, dbg, name)
+                if name in MODES:      # הדף לא נתן טבלה מלאה — אותם נתונים ישירות מה-handler (JSON)
+                    try:
+                        alt = table_from_json(post_handler(ctx, MODES[name], url), name)
+                    except Exception as e:
+                        alt = None
+                        print("   המסלול הישיר (JSON) נכשל:", e)
+                    if count_filled(alt) > n:
+                        df, n = alt, count_filled(alt)
+                        print("   הדף לא נטען — נקלט במסלול הישיר (JSON)")
             if n == 0:
-                if name in OPTIONAL:
-                    print(f"   אזהרה: {name} — לא התקבלה טבלה עם תשואות (אופציונלי)")
-                else:
-                    problems.append(f"{name}: לא התקבלה טבלה עם תשואות")
-                save_debug(page, dbg, name)
+                print(f"   אזהרה: {name} — לא התקבלה טבלה עם תשואות" + (" (אופציונלי)" if name in OPTIONAL else ""))
                 continue
-            if n < need:
-                problems.append(f"{name}: נקלטו רק {n} תשואות, לעומת {prev[name]} ביום המסחר הקודם")
-                save_debug(page, dbg, name)
             print(f"   {len(df)} שורות, {n} עם תשואה")
             df.insert(0, "source", name)
             frames.append(df)
@@ -375,10 +456,18 @@ def main():
         browser.close()
 
     if not frames:
-        print("אף טבלה לא נקלטה:", "; ".join(problems))
+        print("אף טבלה לא נקלטה")
         return 1
 
     allf = normalize(pd.concat(frames, ignore_index=True), day, now)
+    required = [k for k in targets if k not in OPTIONAL]
+    if not test_mode:      # טבלה שנפלה בריצה הזו אבל כבר נקלטה אחרי הסגירה של אותו יום — נשארת (ההיסטוריה ממוזגת לפי מפתח)
+        hist = out / "history" / f"{day[:4]}.csv"
+        prior = pd.read_csv(hist, dtype=str, encoding="utf-8-sig") if hist.exists() else None
+        allf, carried = carry_over(allf, prior, day)
+        for src in carried:
+            print(f"אזהרה: {src} לא נקלט בריצה הזו — נשאר הצילום הקודם של אותו יום")
+    problems = open_problems(allf, prev, required)
     if test_mode:
         dbg.mkdir(parents=True, exist_ok=True)
         allf.to_csv(dbg / "test.csv", index=False, encoding="utf-8-sig")
