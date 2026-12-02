@@ -186,8 +186,30 @@ def part_bizportal():
     (out / "bizportal.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def part_dump_json():
+    """Round 2: full handler JSON for the small tables, to pin down the field mapping."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch(headless=True)
+        ctx = b.new_context(locale="he-IL", timezone_id="Asia/Jerusalem")
+        for mode in ("unlinkedFixedRateGovernmentBonds", "currencyLinkedCorporateBonds", "cpiLinkedGovernmentBonds",
+                     "unlinkedFloatingRateGovernmentBonds", "shortTermTreasuryBills"):
+            for attempt in (1, 2):
+                try:
+                    r = ctx.request.post(HANDLER, form={"sortby": "HebName", "direction": "asc", "showAll": "true", "searchValue": "", "mode": mode,
+                                                        "groupType": "", "isMobile": "", "gls": "", "feeder": "0", "test": ""},
+                                         headers={"X-Requested-With": "XMLHttpRequest", "Referer": BASE + "unlinked-fixed-rate-government-bonds"}, timeout=60000)
+                    body = r.text()
+                    (out / f"json_{mode}.json").write_text(body, encoding="utf-8")
+                    P(f"[dump {mode}] attempt {attempt} status={r.status} len={len(body)}")
+                    break
+                except Exception as e:
+                    P(f"[dump {mode}] attempt {attempt} ERROR {e!r}")
+        b.close()
+
+
 if __name__ == "__main__":
-    for part in (part_bizportal, part_globes):
+    for part in (part_dump_json,):
         try:
             part()
         except Exception as e:
