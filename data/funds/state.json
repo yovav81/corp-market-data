@@ -14,6 +14,13 @@
     "file": "rtxt/1772001-1773000/T1772830-00.txt",
     "funds": 317,
     "rows": 35382
+   },
+   "2026-09": {
+    "report_id": 1777389,
+    "published": "2026-12-06",
+    "file": "rtxt/1777001-1778000/T1777389-00.txt",
+    "funds": 317,
+    "rows": 35867
    }
   },
   "10031": {
@@ -342,7 +349,7 @@
    "managers_total": 19
   },
   "2026-09": {
-   "managers_reported": 13,
+   "managers_reported": 14,
    "managers_total": 19
   }
  }
