@@ -8,15 +8,15 @@ US,10,5.01,4.68,2026-12-07,US Treasury — daily par yield curve (FRED fallback)
 US,15,5.21,4.68,2026-12-07,US Treasury — daily par yield curve (FRED fallback),2026-12-08,0
 US,20,5.41,4.68,2026-12-07,US Treasury — daily par yield curve (FRED fallback),2026-12-08,0
 US,30,5.37,4.68,2026-12-07,US Treasury — daily par yield curve (FRED fallback),2026-12-08,0
-EUR,1,2.9577,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,1
-EUR,2,3.0137,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,1
-EUR,3,3.0041,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,1
-EUR,5,3.0258,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,1
-EUR,7,3.1104,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,1
-EUR,10,3.265,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,1
-EUR,15,3.4674,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,1
-EUR,20,3.573,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,1
-EUR,30,3.5789,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,1
+EUR,1,2.9577,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,0
+EUR,2,3.0137,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,0
+EUR,3,3.0041,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,0
+EUR,5,3.0258,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,0
+EUR,7,3.1104,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,0
+EUR,10,3.265,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,0
+EUR,15,3.4674,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,0
+EUR,20,3.573,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,0
+EUR,30,3.5789,2.9577,2026-12-04,ECB Data Portal — AAA euro area spot,2026-12-08,0
 GBP,1,4.4676,4.4676,2026-12-04,Bank of England — nominal spot,2026-12-08,0
 GBP,2,4.6928,4.4676,2026-12-04,Bank of England — nominal spot,2026-12-08,0
 GBP,3,4.7691,4.4676,2026-12-04,Bank of England — nominal spot,2026-12-08,0
