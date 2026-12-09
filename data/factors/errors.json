@@ -1,6 +1,12 @@
 {
- "run": "2026-12-09T01:26",
+ "run": "2026-12-09T18:29",
  "errors": {
-  "EURIBOR3M": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
+  "SOFR": "TimeoutError: The read operation timed out",
+  "SONIA": "TimeoutError: The read operation timed out",
+  "UST10": "TimeoutError: The read operation timed out",
+  "BRENT": "TimeoutError: The read operation timed out",
+  "WTI": "TimeoutError: The read operation timed out",
+  "TTF": "TimeoutError: The read operation timed out",
+  "HH": "TimeoutError: The read operation timed out"
  }
 }
