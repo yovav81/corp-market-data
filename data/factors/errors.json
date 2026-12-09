@@ -1,4 +1,6 @@
 {
- "run": "2026-12-08T15:53",
- "errors": {}
+ "run": "2026-12-09T01:26",
+ "errors": {
+  "EURIBOR3M": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
+ }
 }
