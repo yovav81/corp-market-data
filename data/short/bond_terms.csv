@@ -1,178 +1,178 @@
 ﻿security_id,name,redemption_type,linkage,coupon,coupon_type,coupon_freq,next_interest,next_ex,next_principal,last_principal,collateral,fetched_at,status,n_flows,source_url
-1193580,אאורה אגח יז,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1193580
-1820208,אדגר אגח י,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1820208
+1193580,אאורה אגח יז,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1193580
+1820208,אדגר אגח י,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1820208
 1133487,איירפורט אגח ה,פדיון בלתי מוסדר,מדד,2.34,קבועה,שנתי,2027-02-28,2027-02-16,2027-02-28,2029-02-28,שלילי,2026-12-07 21:13,ok,3,https://www.bizportal.co.il/bonds/quote/bondsdata/1133487
-1158732,אלבר אגח יז,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1158732
-1191824,אלבר אגח יט,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1191824
+1158732,אלבר אגח יז,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1158732
+1191824,אלבר אגח יט,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1191824
 1184779,אלדן תחבו אגח ז,פדיון לשיעורין,מדד,1.0,קבועה,חצי שנתי,2027-06-30,2026-12-25,2027-06-30,2029-06-30,קבוע ראשון,2026-12-07 21:13,ok,6,https://www.bizportal.co.il/bonds/quote/bondsdata/1184779
-3870169,אלרוב נדלן אגחה,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/3870169
-3870185,אלרוב נדלן אגחו,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/3870185
-1133149,אמות אגח ד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1133149
-4220372,אסאר אקורד אגחב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/4220372
+3870169,אלרוב נדלן אגחה,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/3870169
+3870185,אלרוב נדלן אגחו,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/3870185
+1133149,אמות אגח ד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1133149
+4220372,אסאר אקורד אגחב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/4220372
 5780168,אפקון החז אגח ד,פדיון לשיעורין,מדד,2.88,קבועה,חצי שנתי,2027-03-31,2027-03-25,2027-03-31,2029-03-31,שלילי,2026-12-07 21:13,ok,5,https://www.bizportal.co.il/bonds/quote/bondsdata/5780168
-1380047,ארזים אגח 2,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1380047
-1380104,ארזים אגח 4,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1380104
-3660156,ארי נדלן אגח א,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/3660156
-2510204,אשטרום נכסים אגח 10,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/2510204
-1151117,ביג אגח יא,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1151117
-1156231,ביג אגח יב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1156231
-1141050,ביג אגח ט,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1141050
-1182385,בינלאומי הנפקות אגח יב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1182385
-1260769,ג'י סיטי אגח טו,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1260769
-1260603,ג'י סיטי אגח יב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1260603
-7480312,דיסקונט מנפיקים אגח ח-רובד 2,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/7480312
-1206770,הילה אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1206770
-6120224,הכשרת ישוב אג21,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6120224
-6120240,הכשרת ישוב אג22,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6120240
-6120323,הכשרת ישוב אג23,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6120323
-1134048,הראל הנפק אגח י,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1134048
-1150903,ויתניה אגח ה,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1150903
-8230377,חג'ג' אגח יב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/8230377
-6000384,חשמל אגח 32,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6000384
-1160670,יוניברסל אגח ג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1160670
-1176312,ירושלים הנפקות 17 רובד 2,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1176312
-1161769,ירושלים הנפקות אגח טו,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1161769
-1172170,ירושלים הנפקות אגח טז,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1172170
-1202290,ישפרו אגח א,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1202290
-6130207,ישרס אגח טו,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6130207
+1380047,ארזים אגח 2,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1380047
+1380104,ארזים אגח 4,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1380104
+3660156,ארי נדלן אגח א,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/3660156
+2510204,אשטרום נכסים אגח 10,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/2510204
+1151117,ביג אגח יא,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1151117
+1156231,ביג אגח יב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1156231
+1141050,ביג אגח ט,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1141050
+1182385,בינלאומי הנפקות אגח יב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1182385
+1260769,ג'י סיטי אגח טו,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1260769
+1260603,ג'י סיטי אגח יב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1260603
+7480312,דיסקונט מנפיקים אגח ח-רובד 2,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/7480312
+1206770,הילה אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1206770
+6120224,הכשרת ישוב אג21,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6120224
+6120240,הכשרת ישוב אג22,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6120240
+6120323,הכשרת ישוב אג23,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6120323
+1134048,הראל הנפק אגח י,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1134048
+1150903,ויתניה אגח ה,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1150903
+8230377,חג'ג' אגח יב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/8230377
+6000384,חשמל אגח 32,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6000384
+1160670,יוניברסל אגח ג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1160670
+1176312,ירושלים הנפקות 17 רובד 2,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1176312
+1161769,ירושלים הנפקות אגח טו,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1161769
+1172170,ירושלים הנפקות אגח טז,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1172170
+1202290,ישפרו אגח א,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1202290
+6130207,ישרס אגח טו,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6130207
 6040620,לאומי 405-רובד 2,פדיון חד פעמי,מדד,1.5,קבועה,שנתי,2028-03-27,2027-03-22,2028-03-27,2028-03-27,ללא,2026-12-04 21:13,ok,2,https://www.bizportal.co.il/bonds/quote/bondsdata/6040620
-6040539,לאומי אגח 182,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6040539
-1139716,לוינשטין נכסים אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1139716
-1204122,מ.ו השקע אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1204122
-2260487,מבנה אגח יט,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/2260487
-2260446,מבני תעשיה אגח יז,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/2260446
-1141696,מגה אור אגח ז,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1141696
-1147602,מגה אור אגח ח,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1147602
-1185834,מגוריט אגח ד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1185834
-1203504,מגוריט אגח ו,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1203504
-2310225,מזרחי הנפקות 46,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/2310225
-5440284,מידאס אגח ד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/5440284
-1212695,מידאס אגח ה,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1212695
-1191659,מימון ישיר אגחו,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1191659
-3230265,מליסרון אגח טז,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/3230265
-1155928,מניבים ריט אגחב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1155928
-1158468,מקורות אגח 10,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1158468
-1193077,נורסטאר אגח יג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1193077
-1145564,נמלי ישראל אגחא,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1145564
-1183730,סולאיר אגח א,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1183730
-1156603,עזריאלי אגח ה,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1156603
-1186246,פאוורג'ן אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1186246
-1199850,פועלים אגח 202,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1199850
+6040539,לאומי אגח 182,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6040539
+1139716,לוינשטין נכסים אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1139716
+1204122,מ.ו השקע אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1204122
+2260487,מבנה אגח יט,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/2260487
+2260446,מבני תעשיה אגח יז,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/2260446
+1141696,מגה אור אגח ז,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1141696
+1147602,מגה אור אגח ח,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1147602
+1185834,מגוריט אגח ד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1185834
+1203504,מגוריט אגח ו,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1203504
+2310225,מזרחי הנפקות 46,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/2310225
+5440284,מידאס אגח ד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/5440284
+1212695,מידאס אגח ה,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1212695
+1191659,מימון ישיר אגחו,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1191659
+3230265,מליסרון אגח טז,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/3230265
+1155928,מניבים ריט אגחב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1155928
+1158468,מקורות אגח 10,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1158468
+1193077,נורסטאר אגח יג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1193077
+1145564,נמלי ישראל אגחא,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1145564
+1183730,סולאיר אגח א,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1183730
+1156603,עזריאלי אגח ה,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1156603
+1186246,פאוורג'ן אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1186246
+1199850,פועלים אגח 202,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1199850
 6620553,פועלים התח נד ו,פדיון חד פעמי,מדד,0.84,קבועה,שנתי,2028-03-13,2027-03-08,2028-03-13,2028-03-13,ללא,2026-12-07 21:13,ok,2,https://www.bizportal.co.il/bonds/quote/bondsdata/6620553
-1184662,פריים אנרג אגחב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1184662
-1113034,קרדן אן וי אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1113034
-1136753,ריט1 אגח ה,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1136753
-1199546,רנט איט אגח א,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1199546
-1171834,רני צים אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1171834
-3730579,אאורה אגח טז,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/3730579
-1196542,אב-גד אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1196542
-1190453,אביב בניה אגח 7,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1190453
+1184662,פריים אנרג אגחב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1184662
+1113034,קרדן אן וי אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1113034
+1136753,ריט1 אגח ה,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1136753
+1199546,רנט איט אגח א,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1199546
+1171834,רני צים אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1171834
+3730579,אאורה אגח טז,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/3730579
+1196542,אב-גד אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1196542
+1190453,אביב בניה אגח 7,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1190453
 1223908,אופק השק אגח א,פדיון לשיעורין,שקלי,8.04,קבועה,חצי שנתי,2027-12-31,2026-12-25,2027-12-31,2028-06-30,קבוע ראשון,2026-12-07 21:13,ok,4,https://www.bizportal.co.il/bonds/quote/bondsdata/1223908
-1143379,אוריין אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1143379
-1209014,אורשי אגח ה,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1209014
-7150410,אזורים אגח 13,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/7150410
-7150444,אזורים אגח 14,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/7150444
-1191832,אלבר אגח כ,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1191832
-1158740,אלבר אגח יח,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1158740
-1161678,אלדן תחבו אגח ו,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1161678
-3900354,אלוני חץ אגח ט,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/3900354
-3900362,אלוני חץ אגח י,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/3900362
+1143379,אוריין אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1143379
+1209014,אורשי אגח ה,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1209014
+7150410,אזורים אגח 13,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/7150410
+7150444,אזורים אגח 14,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/7150444
+1191832,אלבר אגח כ,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1191832
+1158740,אלבר אגח יח,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1158740
+1161678,אלדן תחבו אגח ו,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1161678
+3900354,אלוני חץ אגח ט,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/3900354
+3900362,אלוני חץ אגח י,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/3900362
 1223320,אלמוג אגח א,פדיון לשיעורין,שקלי,6.07,קבועה,חצי שנתי,2026-12-31,2026-12-25,2026-12-31,2028-06-30,קבוע ראשון,2026-12-07 21:13,ok,4,https://www.bizportal.co.il/bonds/quote/bondsdata/1223320
-1189224,אלמוגים אגח ט,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1189224
-1211358,אלמוגים אגח יא,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1211358
-1184308,אמ.די.ג'י אגח ד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1184308
-1209170,אמ.די.ג'י אגח ז,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1209170
-1211655,אמ.די.ג'י אגח ח,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1211655
-1218023,אמ.די.ג'י אגח י,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1218023
-1188739,אנקור פרופ אגחג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1188739
-1198175,אנשי העיר אגח א,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1198175
-1173764,אפי נכסים אגחיב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1173764
-1199744,אפי קפיטל אגח ג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1199744
-1162825,אפריקה מגורים אגח ה,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1162825
-1183169,אקסטל אגח ד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1183169
+1189224,אלמוגים אגח ט,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1189224
+1211358,אלמוגים אגח יא,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1211358
+1184308,אמ.די.ג'י אגח ד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1184308
+1209170,אמ.די.ג'י אגח ז,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1209170
+1211655,אמ.די.ג'י אגח ח,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1211655
+1218023,אמ.די.ג'י אגח י,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1218023
+1188739,אנקור פרופ אגחג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1188739
+1198175,אנשי העיר אגח א,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1198175
+1173764,אפי נכסים אגחיב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1173764
+1199744,אפי קפיטל אגח ג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1199744
+1162825,אפריקה מגורים אגח ה,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1162825
+1183169,אקסטל אגח ד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1183169
 1218635,אקסטל אגח ה,פדיון לשיעורין,שקלי,6.02,קבועה,חצי שנתי,2028-03-31,2027-03-19,2028-03-31,2028-03-31,קבוע ראשון,2026-12-07 21:13,ok,3,https://www.bizportal.co.il/bonds/quote/bondsdata/1218635
-1140102,אשטרום קב אגח ג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1140102
-1215219,אשל הירדן אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1215219
-1187061,בול מסחר אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1187061
-1198829,בוני תכון אגחכא,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1198829
-2350130,בית הזהב אגח ד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/2350130
-1206663,בלאקאדג' אגח ג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1206663
-1215110,בלאקאדג' אגח ד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1215110
-7710262,גבאי מניבאגח יב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/7710262
-7710296,גבאי מניבאגח יג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/7710296
-1193176,גבאי מניבאגח יד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1193176
-1179290,גלובל כנפ אגח ג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1179290
-1208933,גשם למשתכן אגחא,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1208933
-1137975,דה זראסאי אגח ג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1137975
-1169556,דה זראסאי אגח ה,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1169556
-1178920,דה לסר אגח ז,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1178920
-1193192,דה לסר אגח ח,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1193192
-1157700,דור אלון אגח ז,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1157700
-1229525,דורסל אגח א,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1229525
-6390405,דיסקונט השקעות אגח יא,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6390405
+1140102,אשטרום קב אגח ג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1140102
+1215219,אשל הירדן אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1215219
+1187061,בול מסחר אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1187061
+1198829,בוני תכון אגחכא,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1198829
+2350130,בית הזהב אגח ד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/2350130
+1206663,בלאקאדג' אגח ג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1206663
+1215110,בלאקאדג' אגח ד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1215110
+7710262,גבאי מניבאגח יב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/7710262
+7710296,גבאי מניבאגח יג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/7710296
+1193176,גבאי מניבאגח יד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1193176
+1179290,גלובל כנפ אגח ג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1179290
+1208933,גשם למשתכן אגחא,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1208933
+1137975,דה זראסאי אגח ג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1137975
+1169556,דה זראסאי אגח ה,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1169556
+1178920,דה לסר אגח ז,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1178920
+1193192,דה לסר אגח ח,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1193192
+1157700,דור אלון אגח ז,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1157700
+1229525,דורסל אגח א,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1229525
+6390405,דיסקונט השקעות אגח יא,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6390405
 6270144,דלתא גליל אגח א,פדיון לשיעורין,שקלי,5.0,קבועה,חצי שנתי,2027-08-31,2027-02-16,2027-08-31,2028-08-31,ללא,2026-12-04 21:13,ok,4,https://www.bizportal.co.il/bonds/quote/bondsdata/6270144
-1168368,דמרי אגח ט,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1168368
-1156025,הכשרה לבטוח אגח 4 רובד 2,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1156025
-7670250,הפניקס אגח 4,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/7670250
-1136316,הראל הנפק אגח יא,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1136316
-1161454,הראל הנפקות יז-רובד 2,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1161454
-1204841,וויי בוקס אגח ה,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1204841
-1161322,ווסטדייל אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1161322
-5760301,חברה לישראל אגח 14,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/5760301
-1206606,חג'ג' אגח יד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1206606
-8230328,חג'ג' נדלן יא,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/8230328
-1162544,טמפו משק אגח ג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1162544
-1204023,יובלים אגח ד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1204023
-1219336,יוזמות אגח א,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1219336
-1172253,יוניברסל אגח ד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1172253
-1215763,ישפרו אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1215763
-1205129,ישראכרט אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1205129
-4340212,ישראל קנדה אגחז,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/4340212
-6130199,ישרס אגח יד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6130199
-1190099,לייטסטון אגח ג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1190099
-1204296,לייטסטון אגח ד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1204296
-2260438,מבני תעשיה אגח טז,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/2260438
-1156041,מגדל הון אגח ז רובד 2,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1156041
-1185628,מגדל הון אגח ט רובד 2,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1185628
-1161348,מדיפאואר אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1161348
+1168368,דמרי אגח ט,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1168368
+1156025,הכשרה לבטוח אגח 4 רובד 2,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1156025
+7670250,הפניקס אגח 4,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/7670250
+1136316,הראל הנפק אגח יא,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1136316
+1161454,הראל הנפקות יז-רובד 2,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1161454
+1204841,וויי בוקס אגח ה,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1204841
+1161322,ווסטדייל אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1161322
+5760301,חברה לישראל אגח 14,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/5760301
+1206606,חג'ג' אגח יד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1206606
+8230328,חג'ג' נדלן יא,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/8230328
+1162544,טמפו משק אגח ג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1162544
+1204023,יובלים אגח ד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1204023
+1219336,יוזמות אגח א,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1219336
+1172253,יוניברסל אגח ד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1172253
+1215763,ישפרו אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1215763
+1205129,ישראכרט אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1205129
+4340212,ישראל קנדה אגחז,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/4340212
+6130199,ישרס אגח יד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6130199
+1190099,לייטסטון אגח ג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1190099
+1204296,לייטסטון אגח ד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1204296
+2260438,מבני תעשיה אגח טז,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/2260438
+1156041,מגדל הון אגח ז רובד 2,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1156041
+1185628,מגדל הון אגח ט רובד 2,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1185628
+1161348,מדיפאואר אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1161348
 1223809,מותג עירוניאגחא,פדיון לשיעורין,שקלי,8.1,קבועה,חצי שנתי,2026-12-31,2026-12-25,2026-12-31,2028-12-31,קבוע ראשון,2026-12-04 21:13,ok,5,https://www.bizportal.co.il/bonds/quote/bondsdata/1223809
-1214675,מכלול אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1214675
-1186865,מלרן אגח ד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1186865
-2380053,ממן אגח ג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/2380053
-1198860,מניף אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1198860
-1204692,מנרב אגח ה,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1204692
-1205566,נכסים בנ אגח יא,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1205566
-1183714,נקסטקום אגח ג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1183714
-1188663,נתנאל גרופ אגיג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1188663
-1138940,סאמיט אגח ח,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1138940
-1160597,סילברסטין אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1160597
-1143080,סלקום אגח יב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1143080
-1139898,ספנסר אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1139898
+1214675,מכלול אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1214675
+1186865,מלרן אגח ד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1186865
+2380053,ממן אגח ג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/2380053
+1198860,מניף אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1198860
+1204692,מנרב אגח ה,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1204692
+1205566,נכסים בנ אגח יא,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1205566
+1183714,נקסטקום אגח ג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1183714
+1188663,נתנאל גרופ אגיג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1188663
+1138940,סאמיט אגח ח,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1138940
+1160597,סילברסטין אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1160597
+1143080,סלקום אגח יב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1143080
+1139898,ספנסר אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1139898
 1188788,ספנסר אגח ד,פדיון בלתי מוסדר,שקלי,7.74,קבועה,חצי שנתי,2027-08-31,2027-02-16,2027-08-31,2029-08-31,שלילי,2026-12-07 21:13,ok,6,https://www.bizportal.co.il/bonds/quote/bondsdata/1188788
-1212869,ספנסר אגח ו,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1212869
-1143585,עמידר אגח א,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1143585
-1188044,עמרם אברהם אגחא,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1188044
-1202555,עמרם אברהם אגחב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1202555
-1186485,פאי סיאם אגח א,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1186485
-1233576,פועלים אגח 103,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1233576
-1238062,פועלים אגח 104,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1238062
-1190297,פטרוכימים אגח י,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1190297
-1206044,פסיפיק אגח ד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1206044
-1183623,פרשקובסקי אגחיד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1183623
-1141852,פתאל אירופה ג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1141852
-4250270,צרפתי אגח יב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/4250270
-1210202,קרדן אגח ה,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1210202
-1162353,קרדן נדלן אגח ד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1162353
-1172725,קרדן נדלן אגח ה,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1172725
-1141829,קרסו מוט' אגח ג,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1141829
-1173566,קרסו מוט' אגח ד,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1173566
-5390273,רוטשטיין אגח י,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/5390273
-1204189,רוטשטיין אגח יב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1204189
-1191170,רייק אספן אגח א,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1191170
-1209436,רם אדרת אגח ב,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1209436
-1207927,שובל אגח א,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1207927
+1212869,ספנסר אגח ו,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1212869
+1143585,עמידר אגח א,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1143585
+1188044,עמרם אברהם אגחא,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1188044
+1202555,עמרם אברהם אגחב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1202555
+1186485,פאי סיאם אגח א,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1186485
+1233576,פועלים אגח 103,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1233576
+1238062,פועלים אגח 104,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1238062
+1190297,פטרוכימים אגח י,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1190297
+1206044,פסיפיק אגח ד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1206044
+1183623,פרשקובסקי אגחיד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1183623
+1141852,פתאל אירופה ג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1141852
+4250270,צרפתי אגח יב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/4250270
+1210202,קרדן אגח ה,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1210202
+1162353,קרדן נדלן אגח ד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1162353
+1172725,קרדן נדלן אגח ה,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1172725
+1141829,קרסו מוט' אגח ג,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1141829
+1173566,קרסו מוט' אגח ד,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1173566
+5390273,רוטשטיין אגח י,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/5390273
+1204189,רוטשטיין אגח יב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1204189
+1191170,רייק אספן אגח א,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1191170
+1209436,רם אדרת אגח ב,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1209436
+1207927,שובל אגח א,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1207927
 1213537,שוהם ביזנס אגחה,פדיון לשיעורין,שקלי,6.89,קבועה,חצי שנתי,2027-07-02,2026-12-28,2027-07-02,2028-07-02,שלילי,2026-12-07 21:13,ok,4,https://www.bizportal.co.il/bonds/quote/bondsdata/1213537
-7460389,שטראוס אגח ה,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/7460389
+7460389,שטראוס אגח ה,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/7460389
 1214865,שמואל בר אגח א,פדיון לשיעורין,שקלי,7.4,קבועה,חצי שנתי,2027-12-31,2026-12-25,2027-12-31,2028-06-30,קבוע ראשון,2026-12-07 21:13,ok,4,https://www.bizportal.co.il/bonds/quote/bondsdata/1214865
-6270193,דלתא גליל אגח ו,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6270193
-1184167,יו.אמ.איץ' אגחא,,,,,,,,,,,2026-12-10 06:15,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1184167
+6270193,דלתא גליל אגח ו,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/6270193
+1184167,יו.אמ.איץ' אגחא,,,,,,,,,,,2026-12-10 08:36,error: HTTP Error 403: Forbidden,0,https://www.bizportal.co.il/bonds/quote/bondsdata/1184167
