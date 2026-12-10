@@ -1,11 +1,11 @@
 code,name,date,value,source,error
 BOI,ריבית בנק ישראל,,,קובץ הפרמטרים — גיליון ריבית,
 PRIME,ריבית פריים,,,קובץ הפרמטרים — גיליון ריבית,
-SOFR,"SOFR (ארה״ב, יומי)",2026-12-07,0.0391,FRED (St. Louis Fed),TimeoutError: The read operation timed out
+SOFR,"SOFR (ארה״ב, יומי)",2026-12-08,0.0391,FRED (St. Louis Fed),
 EURIBOR3M,יוריבור 3 חודשים,2026-11-30,0.02787476,ECB Data Portal,
 WIBOR3M,WIBOR 3 חודשים (פולין),,,ידני,
-SONIA,SONIA (בריטניה),2026-12-04,0.039865,FRED (St. Louis Fed),TimeoutError: The read operation timed out
-UST10,תשואת אג״ח ממשלת ארה״ב 10 שנים,2026-12-07,0.0501,FRED (St. Louis Fed),TimeoutError: The read operation timed out
+SONIA,SONIA (בריטניה),2026-12-07,0.039857,FRED (St. Louis Fed),
+UST10,תשואת אג״ח ממשלת ארה״ב 10 שנים,2026-12-08,0.0501,FRED (St. Louis Fed),
 CPI_IL,מדד המחירים לצרכן (הלמ״ס),2026-11-15,105.2,הלמ״ס — API מדדים,
 CONST_IL,מדד תשומות הבנייה למגורים (הלמ״ס),2026-11-15,104.4,הלמ״ס — API מדדים,
 HOUSE_IL,מדד מחירי הדירות (הלמ״ס) — קירוב למחירי המכירה,2026-10-15,588.2,הלמ״ס — API מדדים,
@@ -15,10 +15,10 @@ GBPILS,ליש״ט / שקל (שער יציג),2026-12-09,4.2846,בנק ישראל
 CHFILS,פרנק שוויצרי / שקל (שער יציג),2026-12-09,3.8449,בנק ישראל — שער יציג (SDMX),
 PLNILS,זלוטי / שקל (שער צולב ECB),2026-12-09,0.80116,ECB — שער צולב מול השקל,
 BRLILS,ריאל ברזילאי / שקל (שער צולב ECB),2026-12-09,0.575994,ECB — שער צולב מול השקל,
-BRENT,נפט ברנט,2026-12-01,98.28,FRED (St. Louis Fed),TimeoutError: The read operation timed out
-WTI,נפט WTI,2026-12-01,86.72,FRED (St. Louis Fed),TimeoutError: The read operation timed out
-TTF,"גז טבעי אירופה (TTF, חודשי)",2026-10-01,28.626,FRED (St. Louis Fed),TimeoutError: The read operation timed out
-HH,גז טבעי ארה״ב (Henry Hub),2026-12-01,3.14,FRED (St. Louis Fed),TimeoutError: The read operation timed out
+BRENT,נפט ברנט,2026-12-08,101.36,FRED (St. Louis Fed),
+WTI,נפט WTI,2026-12-08,84.21,FRED (St. Louis Fed),
+TTF,"גז טבעי אירופה (TTF, חודשי)",2026-10-01,28.626,FRED (St. Louis Fed),
+HH,גז טבעי ארה״ב (Henry Hub),2026-12-08,3.09,FRED (St. Louis Fed),
 PL_POWER,"מחיר חשמל בפולין (TGE, בסיס)",,,ידני,
 US_POWER,מחיר חשמל סיטונאי בארה״ב (אזורי הפעילות),,,ידני,
 IL_GEN,רכיב הייצור בתעריף החשמל (רשות החשמל),,,ידני,
