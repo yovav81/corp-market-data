@@ -60,11 +60,12 @@ jobs:
         run: python gov/gov_data.py data || echo "::warning::gov_data failed"
 
       - name: Short bonds — לוחות סילוקין, מדדים צפויים, תשואה מחושבת (מח"מ < 1)
-        # ביזפורטל (לוחות, פעם בשבוע לכל סדרה), הלמ"ס + בנק ישראל (מדדים וציפיות), ואז חישוב מחדש → data/short/
+        # ביזפורטל (לוחות, פעם בשבוע לכל סדרה), מאיה (מועדי תשלום שפורסמו — בדיקה ללוחות), הלמ"ס + בנק ישראל (מדדים וציפיות), ואז חישוב מחדש → data/short/
         if: always()
         run: |
           python short/schedules.py data || echo "::warning::schedules failed"
           python short/cpi_expected.py data || echo "::warning::cpi_expected failed"
+          python short/maya_events.py data || echo "::warning::maya_events failed"
           python short/short_yields.py data || echo "::warning::short_yields failed"
 
       - name: Government v2 — תוואי המדדים (אחרי cpi_expected) והחלטות המודל (data/gov/cpi_path, decisions_*)
