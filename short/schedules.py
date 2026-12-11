@@ -144,7 +144,7 @@ def main():
     prev_t, prev_s = load_prev(outd)
     prev_t["security_id"] = pd.to_numeric(prev_t["security_id"], errors="coerce")
     today = dt.date.today(); now = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
-    keep_t = []; keep_s = []; fetched = 0; failed = 0
+    keep_t = []; keep_s = []; fetched = 0; failed = 0; attempted = 0; stale = 0
     debug = Path(a.debug) if a.debug else None
     if debug: debug.mkdir(parents=True, exist_ok=True)
     for _, r in want.iterrows():
@@ -164,6 +164,7 @@ def main():
             keep_s += prev_s[pd.to_numeric(prev_s["security_id"], errors="coerce") == sid].to_dict("records")
             continue
         url = BASE.format(sid=sid); status = "ok"; terms, rows = {}, []
+        attempted += 1
         try:
             html = get(url); fetched += 1
             terms, rows = parse(html)
@@ -174,7 +175,18 @@ def main():
                 (debug / f"{sid}.html").write_text(html, encoding="utf-8")
         except Exception as e:
             status = f"error: {str(e)[:80]}"
-        if status != "ok": failed += 1
+        if status != "ok":
+            failed += 1
+            # 2026-12-10: ביזפורטל החזיר 403 לכל הסדרות, והלוחות הטובים מהשבוע הקודם נמחקו (165 סדרות בלי לוח,
+            # 0 תשואות מחושבות). לוח סילוקין לא משתנה משבוע לשבוע — כשמשיכה נכשלת שומרים את הלוח האחרון שנמשך בהצלחה,
+            # בלי התשלומים שמועדם כבר עבר, ומנסים שוב בריצה הבאה (fetched_at נשאר הישן, אז הסדרה לא נחשבת "טרייה").
+            kept = keep_last_good(old, prev_s, sid, today)
+            if kept:
+                kt, ks = kept
+                keep_t.append(kt); keep_s += ks; stale += 1
+                print(f"{sid} {name}: {status} — נשמר הלוח מ-{str(kt['fetched_at'])[:10]} ({len(ks)} תשלומים עתידיים)")
+                time.sleep(a.sleep)
+                continue
         rec = {"security_id": sid, "name": name, **{k: terms.get(k) for k in TERM_COLS if k in LABELS.values()},
                "fetched_at": now, "status": status, "n_flows": len(rows), "source_url": url}
         keep_t.append({k: rec.get(k) for k in TERM_COLS})
@@ -185,9 +197,29 @@ def main():
     t = pd.DataFrame(keep_t, columns=TERM_COLS); s = pd.DataFrame(keep_s, columns=SCHED_COLS)
     t.to_csv(outd / "bond_terms.csv", index=False, encoding="utf-8-sig")
     s.to_csv(outd / "schedules.csv", index=False, encoding="utf-8-sig")
-    print(f"סדרות: {len(t)} (נמשכו {fetched}, נכשלו {failed}); תשלומים: {len(s)}")
-    if fetched and failed == fetched:
-        print("::error::כל המשיכות נכשלו — ייתכן שמבנה הדף בביזפורטל השתנה"); sys.exit(1)
+    print(f"סדרות: {len(t)} (ניסיונות {attempted}, נכשלו {failed}, מתוכן נשמר לוח קודם {stale}); תשלומים: {len(s)}")
+    # לפני כן הבדיקה ספרה רק הצלחות (fetched), ולכן כשכל המשיכות נכשלו היא לא התריעה בכלל
+    if attempted and failed == attempted:
+        print(f"::warning::short/schedules: כל {attempted} המשיכות מביזפורטל נכשלו; {stale} סדרות רצו על הלוח הקודם")
+        sys.exit(1)
+
+
+def keep_last_good(old: pd.DataFrame, prev_s: pd.DataFrame, sid: int, today: dt.date):
+    """הלוח האחרון שנמשך בהצלחה לסדרה, בלי תשלומים שמועדם עבר. None אם אין לוח קודם תקין עם תשלום עתידי."""
+    if old.empty or old.iloc[0].get("status") != "ok":
+        return None
+    t = old.iloc[0].to_dict()
+    s = prev_s[pd.to_numeric(prev_s["security_id"], errors="coerce") == sid].copy()
+    s["_d"] = pd.to_datetime(s["pay_date"], errors="coerce").dt.date
+    future = s[s["_d"].notna() & (s["_d"] >= today)]
+    if future.empty:
+        return None
+    if len(future) < len(s):
+        # תשלום עבר מאז המשיכה: תאריכי "הבא" שבתנאים מתייחסים אליו, אז מנקים אותם (המנוע יחשב אקס ברירת מחדל)
+        for k in ("next_interest", "next_ex", "next_principal"):
+            t[k] = None
+    t["n_flows"] = len(future)
+    return t, future.drop(columns="_d").to_dict("records")
 
 
 if __name__ == "__main__":
