@@ -1,28 +1,28 @@
 ﻿market,tenor,yield,rate_1y,date,source,as_of,stale
-US,1,4.7,4.7,2026-12-10,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
-US,2,4.78,4.7,2026-12-10,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
-US,3,4.75,4.7,2026-12-10,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
-US,5,4.78,4.7,2026-12-10,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
-US,7,4.84,4.7,2026-12-10,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
-US,10,4.93,4.7,2026-12-10,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
-US,15,5.14,4.7,2026-12-10,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
-US,20,5.35,4.7,2026-12-10,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
-US,30,5.3,4.7,2026-12-10,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
-EUR,1,2.9409,2.9409,2026-12-09,ECB Data Portal — AAA euro area spot,2026-12-11,0
-EUR,2,2.9764,2.9409,2026-12-09,ECB Data Portal — AAA euro area spot,2026-12-11,0
-EUR,3,2.9604,2.9409,2026-12-09,ECB Data Portal — AAA euro area spot,2026-12-11,0
-EUR,5,2.9827,2.9409,2026-12-09,ECB Data Portal — AAA euro area spot,2026-12-11,0
-EUR,7,3.0707,2.9409,2026-12-09,ECB Data Portal — AAA euro area spot,2026-12-11,0
-EUR,10,3.2302,2.9409,2026-12-09,ECB Data Portal — AAA euro area spot,2026-12-11,0
-EUR,15,3.442,2.9409,2026-12-09,ECB Data Portal — AAA euro area spot,2026-12-11,0
-EUR,20,3.559,2.9409,2026-12-09,ECB Data Portal — AAA euro area spot,2026-12-11,0
-EUR,30,3.5875,2.9409,2026-12-09,ECB Data Portal — AAA euro area spot,2026-12-11,0
-GBP,1,4.4604,4.4604,2026-12-09,Bank of England — nominal spot,2026-12-11,0
-GBP,2,4.6554,4.4604,2026-12-09,Bank of England — nominal spot,2026-12-11,0
-GBP,3,4.7163,4.4604,2026-12-09,Bank of England — nominal spot,2026-12-11,0
-GBP,5,4.7876,4.4604,2026-12-09,Bank of England — nominal spot,2026-12-11,0
-GBP,7,4.8992,4.4604,2026-12-09,Bank of England — nominal spot,2026-12-11,0
-GBP,10,5.1156,4.4604,2026-12-09,Bank of England — nominal spot,2026-12-11,0
-GBP,15,5.4391,4.4604,2026-12-09,Bank of England — nominal spot,2026-12-11,0
-GBP,20,5.6104,4.4604,2026-12-09,Bank of England — nominal spot,2026-12-11,0
-GBP,30,5.5968,4.4604,2026-12-09,Bank of England — nominal spot,2026-12-11,0
+US,1,4.69,4.69,2026-12-11,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
+US,2,4.74,4.69,2026-12-11,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
+US,3,4.72,4.69,2026-12-11,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
+US,5,4.73,4.69,2026-12-11,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
+US,7,4.8,4.69,2026-12-11,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
+US,10,4.88,4.69,2026-12-11,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
+US,15,5.09,4.69,2026-12-11,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
+US,20,5.3,4.69,2026-12-11,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
+US,30,5.26,4.69,2026-12-11,US Treasury — daily par yield curve (FRED fallback),2026-12-11,0
+EUR,1,2.9493,2.9493,2026-12-10,ECB Data Portal — AAA euro area spot,2026-12-11,0
+EUR,2,2.9746,2.9493,2026-12-10,ECB Data Portal — AAA euro area spot,2026-12-11,0
+EUR,3,2.9528,2.9493,2026-12-10,ECB Data Portal — AAA euro area spot,2026-12-11,0
+EUR,5,2.9665,2.9493,2026-12-10,ECB Data Portal — AAA euro area spot,2026-12-11,0
+EUR,7,3.0478,2.9493,2026-12-10,ECB Data Portal — AAA euro area spot,2026-12-11,0
+EUR,10,3.2007,2.9493,2026-12-10,ECB Data Portal — AAA euro area spot,2026-12-11,0
+EUR,15,3.409,2.9493,2026-12-10,ECB Data Portal — AAA euro area spot,2026-12-11,0
+EUR,20,3.5283,2.9493,2026-12-10,ECB Data Portal — AAA euro area spot,2026-12-11,0
+EUR,30,3.5687,2.9493,2026-12-10,ECB Data Portal — AAA euro area spot,2026-12-11,0
+GBP,1,4.4814,4.4814,2026-12-10,Bank of England — nominal spot,2026-12-11,0
+GBP,2,4.6638,4.4814,2026-12-10,Bank of England — nominal spot,2026-12-11,0
+GBP,3,4.7145,4.4814,2026-12-10,Bank of England — nominal spot,2026-12-11,0
+GBP,5,4.7747,4.4814,2026-12-10,Bank of England — nominal spot,2026-12-11,0
+GBP,7,4.8809,4.4814,2026-12-10,Bank of England — nominal spot,2026-12-11,0
+GBP,10,5.0941,4.4814,2026-12-10,Bank of England — nominal spot,2026-12-11,0
+GBP,15,5.4181,4.4814,2026-12-10,Bank of England — nominal spot,2026-12-11,0
+GBP,20,5.5915,4.4814,2026-12-10,Bank of England — nominal spot,2026-12-11,0
+GBP,30,5.5797,4.4814,2026-12-10,Bank of England — nominal spot,2026-12-11,0

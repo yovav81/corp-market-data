@@ -1,12 +1,12 @@
 ﻿series,name,date,value,chg_1m_bp,chg_3m_bp,source
-DFF,ריבית הפד (אפקטיבית),2026-12-09,3.89,1.0,26.0,FRED (St. Louis Fed)
-DGS3MO,UST 3 חודשים,2026-12-09,4.38,14.0,43.0,FRED (St. Louis Fed)
-DGS1,UST שנה,2026-12-09,4.7,32.0,53.0,FRED (St. Louis Fed)
-DGS2,UST 2 שנים,2026-12-09,4.78,22.0,35.0,FRED (St. Louis Fed)
-DGS5,UST 5 שנים,2026-12-09,4.78,11.0,17.0,FRED (St. Louis Fed)
-DGS10,UST 10 שנים,2026-12-09,4.92,4.0,9.0,FRED (St. Louis Fed)
-DGS30,UST 30 שנים,2026-12-09,5.31,5.0,3.0,FRED (St. Louis Fed)
-DFII5,TIPS 5 שנים (ריאלי),2026-12-09,2.64,22.0,44.0,FRED (St. Louis Fed)
-DFII10,TIPS 10 שנים (ריאלי),2026-12-09,2.81,15.0,35.0,FRED (St. Louis Fed)
-T5YIE,Breakeven 5 שנים,2026-12-10,2.14,-11.0,-32.0,FRED (St. Louis Fed)
-T10YIE,Breakeven 10 שנים,2026-12-10,2.13,-7.0,-27.0,FRED (St. Louis Fed)
+DFF,ריבית הפד (אפקטיבית),,,,,שגיאה: The read operation timed out
+DGS3MO,UST 3 חודשים,,,,,שגיאה: The read operation timed out
+DGS1,UST שנה,,,,,שגיאה: The read operation timed out
+DGS2,UST 2 שנים,,,,,שגיאה: The read operation timed out
+DGS5,UST 5 שנים,,,,,שגיאה: The read operation timed out
+DGS10,UST 10 שנים,,,,,שגיאה: The read operation timed out
+DGS30,UST 30 שנים,,,,,שגיאה: The read operation timed out
+DFII5,TIPS 5 שנים (ריאלי),,,,,שגיאה: The read operation timed out
+DFII10,TIPS 10 שנים (ריאלי),,,,,שגיאה: The read operation timed out
+T5YIE,Breakeven 5 שנים,,,,,שגיאה: The read operation timed out
+T10YIE,Breakeven 10 שנים,,,,,שגיאה: The read operation timed out
