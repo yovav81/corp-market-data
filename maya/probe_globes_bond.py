@@ -30,8 +30,7 @@ with sync_playwright() as p:
     log.append({"list_links_sample": [l for l in links if l[1] and "instrument" in l[1]][:5], "targets": targets}); save()
     print(json.dumps(log[-1], ensure_ascii=False)[:1500], flush=True)
     queue = []
-    for t, h in targets[:2]:
-        queue.append(h if h.startswith("http") else "https://www.globes.co.il" + h)
+    queue += ["https://www.globes.co.il/portal/instrument.aspx?quote=TASE:1260603", "https://www.globes.co.il/portal/instrument.aspx?quote=TASE:1260769"]
     visited = set()
     while queue and len(visited) < 16:
         u = queue.pop(0)
@@ -45,7 +44,7 @@ with sync_playwright() as p:
                        challenge=bool(CHALLENGE.search(page.content()[:5000])), has={k: (k in body) for k in KW})
             (OUT / (re.sub(r"\W+", "_", u.split(".il")[-1])[:90] + ".txt")).write_text(body[:40000], encoding="utf-8")
             if rec["challenge"]: log.append(rec); break
-            m = re.search(r"instrumentid=(\d+)", u, re.I)
+            m = re.search(r"(?:instrumentid=|TASE:)(\d+)", page.url + " " + u, re.I)
             if m:
                 iid = m.group(1)
                 for t, h in page.eval_on_selector_all("a[href]", "els => els.map(e => [e.innerText.trim(), e.getAttribute('href')])"):
