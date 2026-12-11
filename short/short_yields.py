@@ -15,6 +15,7 @@ import numpy as np, pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from short.engine import Bond, Flow, FREQ_MONTHS, compute, flows_from_schedule
+from short import maya_events
 
 DUR_MAX = float(os.environ.get("SHORT_DUR", "1.0"))
 GAP_BP = float(os.environ.get("SHORT_GAP_BP", "15"))
@@ -64,6 +65,7 @@ def main(data="data"):
         sp = sp.set_index("security_id")[["gov_ytm", "spread"]]
     except Exception:
         sp = pd.DataFrame(columns=["gov_ytm", "spread"])
+    maya = maya_events.load(sd, date)     # מועדי תשלום שפורסמו במאיה — בדיקה ללוח (פדיון כפוי, תשלום שאינו בלוח, יום אקס)
     corp = mk[mk["source"].astype(str).str.startswith("corp") & (pd.to_numeric(mk["duration"], errors="coerce") < DUR_MAX)]
     out, cfs = [], []
     for _, r in corp.sort_values(["source", "name"]).iterrows():
@@ -85,12 +87,16 @@ def main(data="data"):
         rows = [x for x in rows if x["pay_date"]]
         if not rows or sum(float(x["principal_amt"]) for x in rows if x["principal_amt"] == x["principal_amt"]) <= 0:
             row.update(status="לוח ריק"); out.append(row); continue
+        rows, maya_ex, mflags, block = maya_events.reconcile(rows, maya.get(sid) if maya else None, date)
+        if block:
+            row.update(status=block); out.append(row); continue
+        flags += mflags
         linkage = str(t.get("linkage") or ("מדד" if r["source"] == "corp_cpi" else "שקלי"))
         if r["source"] == "corp_cpi" and "מדד" not in linkage: linkage = "מדד"
         freq = FREQ_MONTHS.get(str(t.get("coupon_freq") or "").strip(), 6 if r["source"] != "corp_fx" else 6)
         coupon = float(pd.to_numeric(t.get("coupon"), errors="coerce") or 0)
         ctype = str(t.get("coupon_type") or "")
-        b = Bond(sid, r["name"], linkage, coupon, ctype, freq, flows_from_schedule(rows, _d(t.get("next_ex"))))
+        b = Bond(sid, r["name"], linkage, coupon, ctype, freq, flows_from_schedule(rows, maya_ex or _d(t.get("next_ex"))))
         linked = "מדד" in linkage
         res = compute(b, float(price), float(adj) if ((linked or r["source"] == "corp_fx") and not pd.isna(adj)) else None, date, exp)
         row.update(linkage=linkage, redemption_type=t.get("redemption_type"), coupon=coupon, coupon_type=ctype, coupon_freq=t.get("coupon_freq"),
