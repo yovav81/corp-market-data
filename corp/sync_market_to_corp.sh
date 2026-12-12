@@ -46,11 +46,10 @@ if [ "$STATE" != ok ] && [ "$MODE" = evening ] && [ "${NO_DISPATCH:-0}" != 1 ]; 
 fi
 
 REMOTE=$(git remote get-url origin | sed 's#corp-market-data#corp-data#')
-rm -rf "$WORK"; git clone -q --depth 1 "$REMOTE" "$WORK"
-# שומר שלמות (12.12.2026): clone שנקטע משאיר עותק חלקי — משלימים אותו מתוך HEAD לפני שנוגעים בקבצים, ואם אי אפשר עוצרים.
-if [ -f "$WORK/00_Master/_build/guard.py" ]; then
-  python3 "$WORK/00_Master/_build/guard.py" ensure "$WORK" || { echo "guard: העותק של corp-data חלקי ולא ניתן להשלמה — עוצר בלי לשמור"; exit 3; }
-fi
+# הורדה קלה של corp-data (12.12.2026): בלי תיקיות _archive ובלי תוכן היסטורי — שניות במקום כ-1GB. הסקריפט מריץ בסופו
+# guard.py ensure (שלמות העותק + בלם commit); אם ההורדה נכשלת — עוצרים בלי לשמור דבר.
+rm -rf "$WORK"
+CORP_DATA_URL="$REMOTE" bash "$(dirname "$0")/clone_corp_data.sh" "$WORK" || { echo "sync: ההורדה של corp-data נכשלה — עוצר בלי לשמור"; exit 3; }
 mkdir -p "$WORK/03_Market/data"
 cp "$LAT" "$WORK/03_Market/data/daily_latest.csv"
 cp "$SP" "$WORK/03_Market/data/spreads_$YEAR.csv"

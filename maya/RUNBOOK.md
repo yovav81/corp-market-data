@@ -9,7 +9,10 @@ Standing rules (from the CORP project — `claude/CORP-principles.md`, `claude/C
 - Models are built only from the company's own reports. Any non-report datum is marked with a URL.
   Never invent or estimate a number; derived figures are flagged as derived.
 - Models stay **drafts** until Yovav approves. Never delete his files; before overwriting a model,
-  copy the previous version to `<issuer>/_archive/<file>_<YYYY-MM-DD>.xlsx`.
+  copy the previous version to `<issuer>/_archive/` with `python3 cd/00_Master/_build/gitutil.py archive-copy <model.xlsx>`
+  (it names the copy `<file>_<YYYY-MM-DD>.xlsx`, adding b, c… when that name is taken). The `_archive` folders are not on
+  disk in the working copy, so never pick an archive name from `ls`, never `cp` over an existing name, and never edit or
+  overwrite an existing archive file — the commit is blocked.
 - **Never overwrite a change Yovav made by hand**: always start from the latest `corp-data` main, and if the push
   races with one of his, rebase and redo your edit on top of his version (step 6).
 - All user-facing text in Hebrew.
@@ -18,7 +21,7 @@ Repos (clone both; if a clone or `gh api` call is refused, attach the repo with 
 owner `yovav81`, access `push` — and retry once):
 - `yovav81/corp-market-data` → `/home/claude/cmd`: bot code `maya/`, master builder `corp/build_live.py` (+ `build_master.py`, `short_sheet.py`),
   sectors `corp/sectors.csv`, merge tool `corp/merge_xlsx.py`, spreads `data/spreads/<year>.csv`, workflows.
-- `yovav81/corp-data` → `/home/claude/cd` (full clone, not shallow): the CORP folder tree —
+- `yovav81/corp-data` → `/home/claude/cd` (light copy made by `corp/clone_corp_data.sh` — full history, no `_archive` folders on disk): the CORP folder tree —
   `00_Master_LIVE.xlsx` (the single master — no `00_Master_vNN` versions since 29.10.2026), `00_Master/` (build scripts, `פרמטרים_רוחביים.xlsx`), `01_Template/`, `_archive/` (old versions — ignore), `02_Issuers/<corp_folder>/` (model `*.xlsx`, `_log/`, `_archive/`, `_build/`),
   `_sync/` (PC sync tool; conflict records in `_sync/conflicts/`). No report PDFs here.
 Only REST `gh api` works for workflows (no GraphQL, no branch deletes, no artifact downloads) — bot results
@@ -26,20 +29,31 @@ travel through `maya-out/*` branches of corp-market-data; those are deleted by d
 
 ```
 git clone --depth 1 https://github.com/yovav81/corp-market-data /home/claude/cmd
-git clone https://github.com/yovav81/corp-data /home/claude/cd
+bash /home/claude/cmd/corp/clone_corp_data.sh /home/claude/cd                # must end with "clone_corp_data: OK"
 git -C /home/claude/cd config user.name "CORP bot"; git -C /home/claude/cd config user.email corp-bot@users.noreply.github.com
-git -C /home/claude/cd config core.quotepath false
-python3 /home/claude/cd/00_Master/_build/guard.py ensure /home/claude/cd      # must end with "guard: OK"
 ```
+
+**How corp-data is downloaded (since 12.12.2026).** Never `git clone` corp-data directly, and ignore any older
+instruction that says "full clone": a full copy is about 1 GB (91% of it old `_archive` versions) and gets cut off.
+`clone_corp_data.sh` makes a light copy in seconds — the whole commit history is available, file contents are fetched
+on demand, and the `_archive` folders are not written to disk (they stay in the repository and in git's index). It
+finishes by running `guard.py ensure`. Consequences:
+- Missing `_archive` folders are normal. To read an old version: `python3 cd/00_Master/_build/gitutil.py last-archive
+  <issuer_dir>` or `... get-archive <path>` (prints a readable path); to list them: `... list-archive <issuer_dir>`.
+- To archive a model before changing it: `... gitutil.py archive-copy <model.xlsx>` (copy, dated) or `... gitutil.py
+  archive <model.xlsx>` (move to the next `_vN`). Both check git's index, so an existing name is never reused.
+- Do not run history-wide content commands (`git log -p`, `git ls-tree -l`, `git diff -M` over old commits): in a light
+  copy they download hundreds of MB.
 
 **Working-copy integrity — mandatory in every run (added 12.12.2026).** On 7.12.2026 a scheduled run deleted 676
 files from corp-data (commit a93cb288): the checkout of its `git clone` was cut off half-way, the run kept working
 on the partial copy and saved with `git add -A`, so every file that had not been checked out was recorded as deleted.
-- The corp-data clone is heavy (about 1 GB, mostly `_archive`). Run it with a timeout of at least 10 minutes. If a
-  clone command is cut off or times out, do not work on that directory and do not delete `.git/index.lock` by hand.
-- Right after cloning, before reading or editing anything, run the `guard.py ensure` line above. It completes a
-  partial checkout from HEAD, installs the commit guard (a pre-commit hook), and reports any mass deletion in the
-  history that is still not restored (if it does: make a separate restore commit and tell Yovav by Telegram).
+- If the download is cut off or fails, do not work on that directory and do not delete `.git/index.lock` by hand —
+  run `clone_corp_data.sh` again (it sets a broken directory aside and downloads afresh).
+- The script ends with `guard.py ensure`, which completes an interrupted checkout from HEAD, installs the commit guard
+  (a pre-commit hook), and reports any mass deletion in the history that is still not restored (if it does: make a
+  separate restore commit and tell Yovav by Telegram). In a copy obtained any other way, run
+  `python3 /home/claude/cd/00_Master/_build/guard.py ensure /home/claude/cd` yourself before touching anything.
 - Commit only through `guard.py commit` (step 6) — never `git add -A` + `git commit` directly, never `--no-verify`.
 - A blocked commit (`guard: ⛔`) almost always means a partial copy, not a real deletion: follow its message, do not
   work around it. A model folder, `_log` file or index that "does not exist" in corp-data is a sign of a partial
@@ -69,7 +83,7 @@ in the cloud; his version is at `local_copy`, the cloud version stayed at `path`
    cloud change of `path` after `time`: `git -C cd log --format=%H -- <path>`).
 2. `python cmd/corp/merge_xlsx.py base.xlsx <cd/local_copy> <cd/path> merged.xlsx --report rep.json`
 3. Recalc (`python /mnt/skills/public/xlsx/scripts/recalc.py merged.xlsx 180`, 0 errors) and check `בקרות`.
-   OK → archive the current `path` to `_archive/`, replace `path` with merged.xlsx, log in the model's `יומן`.
+   OK → archive the current `path` (`python3 cd/00_Master/_build/gitutil.py archive-copy <path>`), replace `path` with merged.xlsx, log in the model's `יומן`.
    Conflicting cells keep the cloud value; list them. Not OK → leave both files, report "נדרשת בדיקה".
 4. Set `"resolved"` in the json to `{"time": ..., "applied": N, "conflicts": [cells...], "result": "merged"|"review"}`.
    Do not delete the `_מקומי` copy (Yovav moves it to DELETE himself; the PC sync then removes it from the cloud).
@@ -94,7 +108,7 @@ Check after the PC syncs: every `דוחות/...` row in `maya_manifest.csv` (exc
 Never write `reports_index.csv` from the cloud — only the PC writes it.
 
 ## 4. Update the issuer model (draft) in `cd/02_Issuers/<corp_folder>/`
-Take the newest `<corp_folder>_*.xlsx` (not `_מקומי`), archive a copy first. By report type:
+Take the newest `<corp_folder>_*.xlsx` (not `_מקומי`), archive a copy first (`gitutil.py archive-copy`). By report type:
 
 | form / reason | what to update | how |
 |---|---|---|
