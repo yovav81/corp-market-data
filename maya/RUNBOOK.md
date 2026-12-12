@@ -29,7 +29,22 @@ git clone --depth 1 https://github.com/yovav81/corp-market-data /home/claude/cmd
 git clone https://github.com/yovav81/corp-data /home/claude/cd
 git -C /home/claude/cd config user.name "CORP bot"; git -C /home/claude/cd config user.email corp-bot@users.noreply.github.com
 git -C /home/claude/cd config core.quotepath false
+python3 /home/claude/cd/00_Master/_build/guard.py ensure /home/claude/cd      # must end with "guard: OK"
 ```
+
+**Working-copy integrity — mandatory in every run (added 12.12.2026).** On 7.12.2026 a scheduled run deleted 676
+files from corp-data (commit a93cb288): the checkout of its `git clone` was cut off half-way, the run kept working
+on the partial copy and saved with `git add -A`, so every file that had not been checked out was recorded as deleted.
+- The corp-data clone is heavy (about 1 GB, mostly `_archive`). Run it with a timeout of at least 10 minutes. If a
+  clone command is cut off or times out, do not work on that directory and do not delete `.git/index.lock` by hand.
+- Right after cloning, before reading or editing anything, run the `guard.py ensure` line above. It completes a
+  partial checkout from HEAD, installs the commit guard (a pre-commit hook), and reports any mass deletion in the
+  history that is still not restored (if it does: make a separate restore commit and tell Yovav by Telegram).
+- Commit only through `guard.py commit` (step 6) — never `git add -A` + `git commit` directly, never `--no-verify`.
+- A blocked commit (`guard: ⛔`) almost always means a partial copy, not a real deletion: follow its message, do not
+  work around it. A model folder, `_log` file or index that "does not exist" in corp-data is a sign of a partial
+  copy — do not recreate it; run `guard.py ensure`. An intentional deletion of more than 5 files needs Yovav's
+  explicit approval (`CORP_ALLOW_DELETE=<count>` + `[allow-mass-delete]` in the commit message).
 
 ## 0. Before any ID-targeted download (lesson 9.11.2026)
 Local folder first — a deed / series terms may already be there. Before dispatching `mode=download` with `ids`:
@@ -115,7 +130,9 @@ and re-injects the three Power Query queries. `--check` recalcs a copy in LibreO
 that would strip the queries; any change goes through the build scripts.
 
 ## 6. Commit and push corp-data
-`git -C cd add -A && git -C cd commit -m "<Hebrew summary>"` then `git -C cd push origin main`.
+`python3 cd/00_Master/_build/guard.py commit /home/claude/cd -m "<Hebrew summary>" -m "<trailer lines>"` (it stages
+everything like `add -A`, but refuses to commit more than 5 deletions or a file saved empty/half-written), then
+`git -C cd push origin main`.
 If the push is rejected (Yovav's PC pushed meanwhile — it syncs on every save and every 30 min):
 1. `git -C cd fetch origin`; mine = `git -C cd diff --name-only origin/main...HEAD`, his = `git -C cd diff --name-only HEAD...origin/main`.
 2. No common file → `git -C cd rebase origin/main` and push.
