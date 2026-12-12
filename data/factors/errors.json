@@ -1,5 +1,5 @@
 {
- "run": "2026-12-11T21:28",
+ "run": "2026-12-12T07:57",
  "errors": {
   "SOFR": "TimeoutError: The read operation timed out",
   "SONIA": "TimeoutError: The read operation timed out",
