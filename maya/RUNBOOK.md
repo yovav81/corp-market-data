@@ -108,7 +108,7 @@ Check after the PC syncs: every `דוחות/...` row in `maya_manifest.csv` (exc
 Never write `reports_index.csv` from the cloud — only the PC writes it.
 
 ## 4. Update the issuer model (draft) in `cd/02_Issuers/<corp_folder>/`
-Take the newest `<corp_folder>_*.xlsx` (not `_מקומי`), archive a copy first (`gitutil.py archive-copy`). By report type:
+Take the newest `CORP_<corp_folder>_*.xlsx` (not `_מקומי`; file-name rule from 15.12.2026: every debt model starts with `CORP_`, every equity model starts with `EQ_` and lives in the issuer's `EQ\` subfolder — the debt run never opens or changes `EQ_` files; a new model or a new period is saved as `CORP_<corp_folder>_<period>.xlsx`), archive a copy first (`gitutil.py archive-copy`). By report type:
 
 | form / reason | what to update | how |
 |---|---|---|
