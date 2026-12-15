@@ -1,13 +1,13 @@
 ﻿market,tenor,yield,rate_1y,date,source,as_of,stale
-US,1,4.69,4.69,2026-12-14,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
-US,2,4.72,4.69,2026-12-14,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
-US,3,4.7,4.69,2026-12-14,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
-US,5,4.7,4.69,2026-12-14,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
-US,7,4.76,4.69,2026-12-14,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
-US,10,4.86,4.69,2026-12-14,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
-US,15,5.07,4.69,2026-12-14,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
-US,20,5.28,4.69,2026-12-14,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
-US,30,5.24,4.69,2026-12-14,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
+US,1,4.67,4.67,2026-12-15,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
+US,2,4.67,4.67,2026-12-15,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
+US,3,4.66,4.67,2026-12-15,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
+US,5,4.66,4.67,2026-12-15,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
+US,7,4.73,4.67,2026-12-15,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
+US,10,4.84,4.67,2026-12-15,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
+US,15,5.055,4.67,2026-12-15,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
+US,20,5.27,4.67,2026-12-15,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
+US,30,5.24,4.67,2026-12-15,US Treasury — daily par yield curve (FRED fallback),2026-12-15,0
 EUR,1,2.9365,2.9365,2026-12-14,ECB Data Portal — AAA euro area spot,2026-12-15,0
 EUR,2,2.9385,2.9365,2026-12-14,ECB Data Portal — AAA euro area spot,2026-12-15,0
 EUR,3,2.9036,2.9365,2026-12-14,ECB Data Portal — AAA euro area spot,2026-12-15,0
