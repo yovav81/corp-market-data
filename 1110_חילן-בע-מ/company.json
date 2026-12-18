@@ -1,0 +1,251 @@
+{
+ "companyId": 1110,
+ "resolve": null,
+ "details": {
+  "companyId": 1110,
+  "isDeleted": false,
+  "isCandidate": false,
+  "isSuspended": false,
+  "isMaintainance": false,
+  "isDual": false,
+  "isNonListed": false,
+  "isBond": false,
+  "isTaseup": false,
+  "name": "חילן",
+  "longName": "חילן בע\"מ",
+  "logo": null,
+  "corporateNo": "520039942",
+  "sector": "הייטק",
+  "branch": "טכנולוגיה",
+  "subBranch": "שרותי מידע",
+  "incorporationPlace": "ישראל",
+  "address": "מיטב 8",
+  "city": "תל-אביב",
+  "zipCode": "67898",
+  "site": "www.hilan.co.il",
+  "email": "baum@hilan.co.il",
+  "phone": "03-6383333",
+  "fax": "03-6870088",
+  "marketValue": 5975322,
+  "mainSecurityId": 1084698,
+  "companyActivites": "החברה עוסקת במתן שירותי מחשב לניהול משאבי אנוש ושכר,ושיווק והטמעת מוצרי טכנולוגיית המידע.",
+  "smallCorporation": false,
+  "securitiesValidityDate": "2026-12-17",
+  "indices": [
+   "ת\"א 90",
+   "ת\"א 125",
+   "ת\"א-90 ו-SME60",
+   "ת\"א סקטור-באלאנס",
+   "ת\"א טק-עלית",
+   "גלובל-בלוטק",
+   "ת\"א-טכנולוגיה",
+   "ת\"א 125-אקלים נקי",
+   "ת\"א-תקשורת וטכנולוגיות מידע",
+   "ת\"א-EW125",
+   "ת\"א 90 ובנקים",
+   "ת\"א All-Share",
+   "ת\"א רימון",
+   "טק35",
+   "ת\"א תוכנה",
+   "ת\"א-200",
+   "תא90רוח"
+  ],
+  "securityIndices": [
+   {
+    "securityId": 1084698,
+    "indexId": 143,
+    "name": "חברות במדד ת\"א 90",
+    "shortName": "ת\"א 90",
+    "weight": 1.86684,
+    "factor": 1.0
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 137,
+    "name": "חברות במדד ת\"א 125",
+    "shortName": "ת\"א 125",
+    "weight": 0.33939,
+    "factor": 1.0
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 176,
+    "name": "ת\"א-90 ו-CAP 2% SME60",
+    "shortName": "ת\"א-90 ו-SME60",
+    "weight": 0.8718,
+    "factor": 0.18268
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 177,
+    "name": "ת\"א סקטור-באלאנס",
+    "shortName": "ת\"א סקטור-באלאנס",
+    "weight": 0.70159,
+    "factor": 1.0
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 173,
+    "name": "חברות במדד ת\"א טק-עלית",
+    "shortName": "ת\"א טק-עלית",
+    "weight": 3.31924,
+    "factor": 1.0
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 145,
+    "name": "חברות במדד גלובל-בלוטק",
+    "shortName": "גלובל-בלוטק",
+    "weight": 2.18857,
+    "factor": 0.13434
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 169,
+    "name": "חברות במדד ת\"א-טכנולוגיה",
+    "shortName": "ת\"א-טכנולוגיה",
+    "weight": 1.43228,
+    "factor": 1.0
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 185,
+    "name": "ת\"א-125 אקלים ללא דלקים פוסיליים \r\n",
+    "shortName": "ת\"א 125-אקלים נקי",
+    "weight": 0.41346,
+    "factor": 1.0
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 172,
+    "name": "חברות במדד ת\"א-תקשורת וטכנולוגיות מידע",
+    "shortName": "ת\"א-תקשורת וטכנולוגיות מידע",
+    "weight": 10.28156,
+    "factor": 0.30183
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 189,
+    "name": "ת\"א-EW125",
+    "shortName": "ת\"א-EW125",
+    "weight": 0.87367,
+    "factor": 0.06494
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 196,
+    "name": "חברות במדד ת\"א 90 ובנקים",
+    "shortName": "ת\"א 90 ובנקים",
+    "weight": 1.1369,
+    "factor": 1.0
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 168,
+    "name": "חברות במדד ת\"א All-Share",
+    "shortName": "ת\"א All-Share",
+    "weight": 0.5577,
+    "factor": 0.1397
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 175,
+    "name": "חברות במדד ת\"א רימון",
+    "shortName": "ת\"א רימון",
+    "weight": 1.03758,
+    "factor": 1.0
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 209,
+    "name": "ת\"א טכנולוגיה 35",
+    "shortName": "טק35",
+    "weight": 2.43773,
+    "factor": 1.0
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 214,
+    "name": "ת\"א תוכנה",
+    "shortName": "ת\"א תוכנה",
+    "weight": 7.84978,
+    "factor": 0.12328
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 199,
+    "name": "ת\"א-200",
+    "shortName": "ת\"א-200",
+    "weight": 1.08111,
+    "factor": 0.99742
+   },
+   {
+    "securityId": 1084698,
+    "indexId": 202,
+    "name": "ת\"א-90 חברות רווחיות משקל שווה",
+    "shortName": "תא90רוח",
+    "weight": 1.36133,
+    "factor": 0.07219
+   }
+  ],
+  "secrities": [
+   {
+    "securityId": 1084698,
+    "isin": "IL0010846983",
+    "isDeleted": false,
+    "isTradable": true,
+    "isTaseUp": false,
+    "isMarketMaker": true,
+    "isParticipationUnit": false,
+    "symbol": "חילן",
+    "securityType": "מניה רגילה",
+    "securityName": "חילן",
+    "issuedPaidUp": 22964344,
+    "tradableSecurities": 22964344.0,
+    "marketCap": 5975.3,
+    "capitalPercent": 100.0,
+    "votingPercent": 100.0,
+    "isHeldByFunds": true,
+    "isIncludeInIndices": true
+   },
+   {
+    "securityId": 1203918,
+    "isin": "IL0012039181",
+    "isDeleted": false,
+    "isTradable": false,
+    "isTaseUp": false,
+    "isMarketMaker": false,
+    "isParticipationUnit": false,
+    "symbol": "חלן12/23",
+    "securityType": "אופציה למניה",
+    "securityName": "חילן 12/23 אחר",
+    "issuedPaidUp": 15000,
+    "tradableSecurities": 0.0,
+    "marketCap": 0.0,
+    "capitalPercent": 0.0,
+    "votingPercent": 0.0,
+    "isHeldByFunds": false,
+    "isIncludeInIndices": false
+   },
+   {
+    "securityId": 1235977,
+    "isin": "IL0012359779",
+    "isDeleted": false,
+    "isTradable": false,
+    "isTaseUp": false,
+    "isMarketMaker": false,
+    "isParticipationUnit": false,
+    "symbol": "חילן.עבד",
+    "securityType": "אופציה עובדים",
+    "securityName": "חילן RSU עובדים",
+    "issuedPaidUp": 3333,
+    "tradableSecurities": 0.0,
+    "marketCap": 0.0,
+    "capitalPercent": 0.0,
+    "votingPercent": 0.0,
+    "isHeldByFunds": false,
+    "isIncludeInIndices": false
+   }
+  ]
+ }
+}
