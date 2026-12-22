@@ -2,19 +2,19 @@ code,name,date,value,source,error
 BOI,ריבית בנק ישראל,,,קובץ הפרמטרים — גיליון ריבית,
 PRIME,ריבית פריים,,,קובץ הפרמטרים — גיליון ריבית,
 SOFR,"SOFR (ארה״ב, יומי)",2026-12-09,0.0391,FRED (St. Louis Fed),TimeoutError: The read operation timed out
-EURIBOR3M,יוריבור 3 חודשים,2026-11-30,0.02787476,ECB Data Portal,HTTPError: HTTP Error 504: Gateway Time-out
+EURIBOR3M,יוריבור 3 חודשים,2026-11-30,0.02787476,ECB Data Portal,TimeoutError: The read operation timed out
 WIBOR3M,WIBOR 3 חודשים (פולין),,,ידני,
 SONIA,SONIA (בריטניה),2026-12-08,0.039856,FRED (St. Louis Fed),TimeoutError: The read operation timed out
 UST10,תשואת אג״ח ממשלת ארה״ב 10 שנים,2026-12-09,0.0492,FRED (St. Louis Fed),TimeoutError: The read operation timed out
 CPI_IL,מדד המחירים לצרכן (הלמ״ס),2026-12-15,105.0,הלמ״ס — API מדדים,
 CONST_IL,מדד תשומות הבנייה למגורים (הלמ״ס),2026-12-15,104.8,הלמ״ס — API מדדים,
 HOUSE_IL,מדד מחירי הדירות (הלמ״ס) — קירוב למחירי המכירה,2026-11-15,588.8,הלמ״ס — API מדדים,
-USDILS,דולר / שקל (שער יציג),2026-12-21,3.327,בנק ישראל — שער יציג (SDMX),
-EURILS,אירו / שקל (שער יציג),2026-12-21,3.5617,בנק ישראל — שער יציג (SDMX),
-GBPILS,ליש״ט / שקל (שער יציג),2026-12-21,4.2527,בנק ישראל — שער יציג (SDMX),
-CHFILS,פרנק שוויצרי / שקל (שער יציג),2026-12-21,3.8393,בנק ישראל — שער יציג (SDMX),
-PLNILS,זלוטי / שקל (שער צולב ECB),2026-12-21,0.804488,ECB — שער צולב מול השקל,HTTPError: HTTP Error 504: Gateway Time-out
-BRLILS,ריאל ברזילאי / שקל (שער צולב ECB),2026-12-21,0.585851,ECB — שער צולב מול השקל,
+USDILS,דולר / שקל (שער יציג),2026-12-22,3.333,בנק ישראל — שער יציג (SDMX),
+EURILS,אירו / שקל (שער יציג),2026-12-22,3.5651,בנק ישראל — שער יציג (SDMX),
+GBPILS,ליש״ט / שקל (שער יציג),2026-12-22,4.2611,בנק ישראל — שער יציג (SDMX),
+CHFILS,פרנק שוויצרי / שקל (שער יציג),2026-12-22,3.8528,בנק ישראל — שער יציג (SDMX),
+PLNILS,זלוטי / שקל (שער צולב ECB),2026-12-22,0.807885,ECB — שער צולב מול השקל,
+BRLILS,ריאל ברזילאי / שקל (שער צולב ECB),2026-12-22,0.590251,ECB — שער צולב מול השקל,
 BRENT,נפט ברנט,2026-12-08,101.36,FRED (St. Louis Fed),TimeoutError: The read operation timed out
 WTI,נפט WTI,2026-12-08,84.21,FRED (St. Louis Fed),TimeoutError: The read operation timed out
 TTF,"גז טבעי אירופה (TTF, חודשי)",2026-10-01,28.626,FRED (St. Louis Fed),TimeoutError: The read operation timed out
