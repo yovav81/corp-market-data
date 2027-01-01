@@ -10,18 +10,32 @@
 # הריצה המתוזמנת של market-data ב-GitHub מתעכבת לפעמים בשעות (תור של GitHub) ומסתיימת אחרי 23:10 — לכן בערב,
 # אם נתוני היום חסרים, הסקריפט מפעיל את הריצה בעצמו (workflow_dispatch) ומחכה לה (WAIT_MAX שניות, ברירת מחדל 35 דקות).
 # בבוקר אין dispatch (fetch_market מתארך לפי השעה — משיכה בבוקר הייתה נרשמת על היום החדש); רק בנייה ממה שיש.
+#
+# מעבר שנה: קובץ המרווחים (data/spreads/<שנה>.csv) נבחר לפי שנת יום המסחר הצפוי, לא לפי שנת היום — בבוקר 1.1 היום הצפוי
+# הוא 31.12 של השנה הקודמת. כשקובץ השנה החדשה עוד לא נוצר (הערב של יום המסחר הראשון בשנה, לפני ריצת market-data) הסקריפט
+# לא נעצר: היום נחשב חסר (dispatch והמתנה בערב), ואם הנתונים לא הגיעו — בונה מהקובץ השנתי האחרון שקיים ויוצא 2.
+# ב-1.1.2027 השנה נגזרה מהתאריך של היום: ריצת הבוקר חיפשה 2027.csv ויצאה "missing source files" אף שנתוני 31.12.2026 היו שלמים.
+# SYNC_NOW="YYYY-MM-DD HH:MM" (שעון ישראל) — לבדיקות בלבד: מחליף את השעה הנוכחית בקביעת היום הצפוי.
 set -euo pipefail
 SRC=${1:-.}; WORK=${2:-/tmp/corp-data-sync}
 REPO=yovav81/corp-market-data
-YEAR=$(TZ=Asia/Jerusalem date +%Y); TODAY=$(TZ=Asia/Jerusalem date +%F); HOUR=$(TZ=Asia/Jerusalem date +%-H)
+NOW=${SYNC_NOW:-now}
+TODAY=$(TZ=Asia/Jerusalem date -d "$NOW" +%F); HOUR=$(TZ=Asia/Jerusalem date -d "$NOW" +%-H)
 prev_trading_day() {   # יום המסחר הקודם (הבורסה: שני–שישי)
   local d=$1 dow
   while :; do d=$(date -u -d "$d -1 day" +%F); dow=$(date -u -d "$d" +%u); [ "$dow" -ge 1 ] && [ "$dow" -le 5 ] && { echo "$d"; return; }; done
 }
 if [ "$HOUR" -ge 12 ]; then EXPECT=$TODAY; MODE=evening; else EXPECT=$(prev_trading_day "$TODAY"); MODE=morning; fi
+YEAR=${EXPECT%%-*}   # שנת יום המסחר הצפוי (לא שנת היום)
 cd "$SRC"; git pull -q --rebase || true
-LAT=data/latest.csv; SP=data/spreads/$YEAR.csv
-[ -f "$LAT" ] && [ -f "$SP" ] || { echo "missing source files"; exit 2; }
+LAT=data/latest.csv
+pick_sp() {   # קובץ המרווחים של שנת היום הצפוי; אם עוד לא נוצר — הקובץ השנתי האחרון שקיים (ריק אם אין אף קובץ)
+  local f=data/spreads/$YEAR.csv g
+  if [ ! -f "$f" ]; then f=""; for g in data/spreads/[0-9][0-9][0-9][0-9].csv; do if [ -f "$g" ]; then f=$g; fi; done; fi
+  echo "$f"
+}
+SP=$(pick_sp)
+[ -f "$LAT" ] && [ -n "$SP" ] || { echo "missing source files"; exit 2; }
 last_date() { tail -n +2 "$SP" | cut -d, -f1 | sort | tail -1; }
 day_state() { python3 corp/day_status.py data "$EXPECT" || true; }   # ok | missing: ... | partial: ...
 LAST=$(last_date); STATE=$(day_state)
@@ -33,7 +47,7 @@ if [ "$STATE" != ok ] && [ "$MODE" = evening ] && [ "${NO_DISPATCH:-0}" != 1 ]; 
     echo "dispatched market-data ($(date -u +%H:%MZ)); waiting for $EXPECT data"
     DEADLINE=$(( $(date +%s) + ${WAIT_MAX:-2100} ))
     while [ "$(date +%s)" -lt "$DEADLINE" ]; do
-      sleep 60; git pull -q --rebase || true; LAST=$(last_date); STATE=$(day_state)
+      sleep 60; git pull -q --rebase || true; SP=$(pick_sp); LAST=$(last_date); STATE=$(day_state)
       if [ "$STATE" = ok ]; then echo "today's data arrived ($(date -u +%H:%MZ))"; break; fi
       # הריצה הסתיימה בלי לשמור יום חדש (יום ללא מסחר / כשל) — אין טעם להמשיך לחכות
       ST=$(gh api "repos/$REPO/actions/workflows/market-data.yml/runs?per_page=1" --jq '.workflow_runs[0] | "\(.status) \(.conclusion)"' 2>/dev/null || echo "")
@@ -52,7 +66,7 @@ rm -rf "$WORK"
 CORP_DATA_URL="$REMOTE" bash "$(dirname "$0")/clone_corp_data.sh" "$WORK" || { echo "sync: ההורדה של corp-data נכשלה — עוצר בלי לשמור"; exit 3; }
 mkdir -p "$WORK/03_Market/data"
 cp "$LAT" "$WORK/03_Market/data/daily_latest.csv"
-cp "$SP" "$WORK/03_Market/data/spreads_$YEAR.csv"
+cp "$SP" "$WORK/03_Market/data/spreads_$(basename "$SP")"   # spreads_<שנה>.csv — לפי הקובץ שנבחר בפועל
 # כל קבצי הממשלתי (data/gov/*.csv) → 03_Market/data/gov_<שם>.csv — מקור ה-Power Query של קובץ הממשלתי v2
 for f in data/gov/*.csv; do [ -f "$f" ] && cp "$f" "$WORK/03_Market/data/gov_$(basename "$f")"; done
 # קובץ הממשלתי v2. הנתונים זורמים ב-Power Query מקבצי gov_*.csv; הקלטים הידניים של יובב עוברים (--settings).

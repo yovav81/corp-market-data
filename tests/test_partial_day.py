@@ -149,26 +149,38 @@ def _git(cwd, *args):
     subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, env=env)
 
 
-def _run_sync(tmp_path, partial: bool):
+def _run_sync(tmp_path, partial: bool = False, spread_dates=None, now=None, dispatch=False):
+    """מריץ את הסקריפט מול מאגרים מקומיים. now = "YYYY-MM-DD HH:MM" (שעון ישראל) דרך SYNC_NOW; בלעדיו — השעה האמיתית.
+    dispatch=True: בלי NO_DISPATCH, עם gh מדומה ב-PATH שרושם כל קריאה ל-<tmp>/gh_calls.txt, ובלי המתנה (WAIT_MAX=0)."""
     expect = _expected_trading_day()
+    spread_dates = spread_dates or [expect]
     remotes = tmp_path / "remotes"; remotes.mkdir()
     for name in ("corp-market-data", "corp-data"):
         _git(remotes, "init", "-q", "--bare", "-b", "main", f"{name}.git")
     seed = tmp_path / "seed"; seed.mkdir()                          # corp-data מתחיל עם קומיט אחד, כמו המאגר האמיתי
     _git(seed, "init", "-q", "-b", "main"); (seed / "README.md").write_text("corp-data", encoding="utf-8")
+    guard = seed / "00_Master" / "_build" / "guard.py"; guard.parent.mkdir(parents=True)     # clone_corp_data.sh דורש guard.py ומריץ ensure
+    guard.write_text("import sys\nsys.exit(0)\n", encoding="utf-8")
     _git(seed, "add", "-A"); _git(seed, "commit", "-qm", "init"); _git(seed, "push", "-q", str(remotes / "corp-data.git"), "main")
     src = tmp_path / "corp-market-data"; src.mkdir()
-    data = _market_repo(src, [expect], partial_for=expect if partial else None)
-    (data / "latest.csv").write_text("date,source,name\n" + f"{expect},corp_cpi,דוגמה אגח א\n", encoding="utf-8-sig")
+    data = _market_repo(src, spread_dates, partial_for=spread_dates[-1] if partial else None)
+    (data / "latest.csv").write_text("date,source,name\n" + f"{spread_dates[-1]},corp_cpi,דוגמה אגח א\n", encoding="utf-8-sig")
     (data / "gov").mkdir(); (data / "gov" / "curves_latest.csv").write_text("date,tenor,nominal\n", encoding="utf-8-sig")
     (src / "corp").mkdir()
-    for f in ("sync_market_to_corp.sh", "day_status.py"):
+    for f in ("sync_market_to_corp.sh", "day_status.py", "clone_corp_data.sh"):
         (src / "corp" / f).write_bytes((ROOT / "corp" / f).read_bytes())
     _git(src, "init", "-q", "-b", "main"); _git(src, "add", "-A"); _git(src, "commit", "-qm", "data")
     _git(src, "remote", "add", "origin", str(remotes / "corp-market-data.git")); _git(src, "push", "-q", "-u", "origin", "main")
     work = tmp_path / "work"
-    r = subprocess.run(["bash", str(src / "corp" / "sync_market_to_corp.sh"), str(src), str(work)], capture_output=True, text=True, encoding="utf-8",
-                       env={**os.environ, "NO_DISPATCH": "1"})
+    env = {k: v for k, v in os.environ.items() if k not in ("NO_DISPATCH", "SYNC_NOW", "WAIT_MAX")}
+    if now: env["SYNC_NOW"] = now
+    if dispatch:
+        fake = tmp_path / "bin"; fake.mkdir()
+        gh = fake / "gh"; gh.write_text(f'#!/usr/bin/env bash\necho "$*" >> "{tmp_path / "gh_calls.txt"}"\n', encoding="utf-8"); gh.chmod(0o755)
+        env.update(PATH=f"{fake}{os.pathsep}{env['PATH']}", WAIT_MAX="0")
+    else:
+        env["NO_DISPATCH"] = "1"
+    r = subprocess.run(["bash", str(src / "corp" / "sync_market_to_corp.sh"), str(src), str(work)], capture_output=True, text=True, encoding="utf-8", env=env)
     return r, work, expect
 
 
@@ -183,3 +195,40 @@ def test_sync_script_exits_2_and_says_why_when_the_expected_day_is_partial(tmp_p
     assert r.returncode == 2, r.stdout + r.stderr
     assert "partial:" in r.stdout and "gov_unlinked_fixed" in r.stdout
     assert (work / "03_Market" / "data" / "daily_latest.csv").exists()      # עדיין מעתיק את מה שיש
+
+
+# ---------- מעבר שנה. רקע: בבוקר 1.1.2027 הסקריפט גזר את השנה מהתאריך של היום, חיפש data/spreads/2027.csv (שנוצר רק ביום
+# המסחר הראשון של השנה) ויצא "missing source files" בקוד 2 — אף שנתוני 31.12.2026 היו שלמים; ובערב היה נעצר לפני ה-dispatch. ----------
+def test_day_status_reports_the_last_date_of_the_previous_year_when_the_new_year_file_does_not_exist_yet(tmp_path):
+    data = _market_repo(tmp_path, ["2026-12-30", "2026-12-31"])
+    code, out = _day_status(data, "2027-01-04")
+    assert code == 2 and out.startswith("missing:") and "2026-12-31" in out
+
+
+def test_sync_on_the_morning_of_jan_1_takes_the_year_from_the_expected_trading_day(tmp_path):
+    r, work, _ = _run_sync(tmp_path, spread_dates=["2026-12-30", "2026-12-31"], now="2027-01-01 06:40")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "expected 2026-12-31, morning" in r.stdout
+    out = work / "03_Market" / "data"
+    assert "2026-12-31" in (out / "spreads_2026.csv").read_text(encoding="utf-8-sig")
+    assert not (out / "spreads_2027.csv").exists()
+
+
+def test_sync_on_the_first_trading_evening_of_a_year_reaches_the_fetch_stage_when_the_year_file_does_not_exist_yet(tmp_path):
+    r, work, _ = _run_sync(tmp_path, spread_dates=["2026-12-30", "2026-12-31"], now="2027-01-01 23:10", dispatch=True)
+    assert "missing source files" not in r.stdout, r.stdout + r.stderr
+    calls = (tmp_path / "gh_calls.txt").read_text(encoding="utf-8")
+    assert "market-data.yml/dispatches" in calls                            # הגיע לשלב המשיכה
+    assert r.returncode == 2, r.stdout + r.stderr                           # הנתונים של היום עדיין חסרים
+    assert "spreads last date: 2026-12-31 (expected 2027-01-01, evening" in r.stdout and "missing:" in r.stdout
+    out = work / "03_Market" / "data"                                       # בונה ממה שיש: קובץ השנה הקודמת, בשמו
+    assert (out / "daily_latest.csv").exists()
+    assert "2026-12-31" in (out / "spreads_2026.csv").read_text(encoding="utf-8-sig")
+    assert not (out / "spreads_2027.csv").exists()
+
+
+def test_sync_copies_the_new_years_file_once_the_first_trading_day_of_the_year_is_in(tmp_path):
+    r, work, _ = _run_sync(tmp_path, spread_dates=["2026-12-31", "2027-01-04"], now="2027-01-04 23:10")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "expected 2027-01-04, evening" in r.stdout
+    assert "2027-01-04" in (work / "03_Market" / "data" / "spreads_2027.csv").read_text(encoding="utf-8-sig")

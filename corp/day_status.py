@@ -19,6 +19,9 @@ from pathlib import Path
 def day_status(data, expect: str) -> tuple[str, str]:
     data = Path(data)
     spreads = data / "spreads" / f"{expect[:4]}.csv"
+    if not spreads.exists():        # יום המסחר הראשון בשנה, לפני שקובץ השנה נוצר: התאריך האחרון — מהקובץ השנתי האחרון שלפניו
+        older = sorted(p for p in (data / "spreads").glob("[0-9][0-9][0-9][0-9].csv") if p.stem < expect[:4])
+        spreads = older[-1] if older else spreads
     last = ""
     if spreads.exists():
         with spreads.open(encoding="utf-8-sig", newline="") as fh:
